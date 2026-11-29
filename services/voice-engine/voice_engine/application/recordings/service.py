@@ -75,7 +75,7 @@ def _sanitize_error_for_persistence(exc: BaseException) -> tuple[str, str]:
     if isinstance(exc, ProviderConfigurationError) and "API_KEY" in str(exc):
         return (
             "SPEECH_KEY_NOT_SET",
-            "Speech key not set. Add SARVAM_API_KEY to services/voice-engine/.env "
+            "Speech key not set. Add SARVAM_API_KEY to the root .env file "
             "to enable voice input.",
         )
     if isinstance(exc, ProviderAuthenticationError | ProviderConfigurationError):

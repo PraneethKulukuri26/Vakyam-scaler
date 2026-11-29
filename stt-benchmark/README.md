@@ -21,7 +21,6 @@ Both providers receive the **exact same audio file**, run **sequentially**, pres
 stt-benchmark/
 ├── benchmark.py               # CLI entrypoint (argparse)
 ├── requirements.txt           # Dependencies
-├── .env.example               # API key template
 ├── .gitignore                 # Excludes .env, results/*, samples/*
 ├── config/
 │   └── settings.py            # Environment & provider constraint configuration
@@ -78,7 +77,7 @@ pip install -r requirements.txt
 
 ## 4. API-Key Configuration
 
-Copy `.env.example` to `.env` and fill in your credentials:
+Keys are read from the project-root `.env` (copy the root `.env.example` to `.env`) — set `SARVAM_API_KEY` and `GROQ_API_KEY` there:
 
 ```env
 SARVAM_API_KEY=your_sarvam_api_key

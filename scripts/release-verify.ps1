@@ -8,7 +8,7 @@ $ImageName = "scalar-voice-engine:$ImageTag"
 Write-Host "==> 1. Validate development and production Compose configs"
 docker compose -f compose.dev.yaml config --quiet
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-$env:VOICE_ENGINE_ENV_FILE = "./services/voice-engine/.env.production.example"
+$env:VOICE_ENGINE_ENV_FILE = "./.env.production.example"
 docker compose -f compose.production.yaml config --quiet
 Remove-Item Env:VOICE_ENGINE_ENV_FILE -ErrorAction SilentlyContinue
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

@@ -6,7 +6,7 @@ services:
       target: development
     container_name: scalar-voice-engine
     env_file:
-      - path: ./services/voice-engine/.env
+      - path: ./.env
         required: false
     ports:
       - "8000:8000"

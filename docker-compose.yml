@@ -2,8 +2,8 @@
 # Then open http://localhost:3000
 #
 # No API keys or .env file are needed to start. Speech-to-text (Sarvam) and LLM (Gemini)
-# features show a "key not set" message until you add keys to services/voice-engine/.env
-# (copy services/voice-engine/.env.example).
+# features show a "key not set" message until you add keys to the root .env file
+# (copy .env.example to .env).
 
 services:
   voice-engine:
@@ -12,7 +12,7 @@ services:
       dockerfile: Dockerfile
       target: production
     env_file:
-      - path: ./services/voice-engine/.env
+      - path: ./.env
         required: false
     environment:
       APP_ENV: ${APP_ENV:-development}

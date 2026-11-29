@@ -67,7 +67,7 @@ services/voice-engine/
 
 ## Configuration
 
-Settings are loaded via `pydantic-settings` from environment variables (and `services/voice-engine/.env` injected by Docker Compose):
+Settings are loaded via `pydantic-settings` from environment variables (and the project-root `.env`, injected by Docker Compose):
 
 | Variable | Default | Description |
 |---|---|---|
@@ -103,7 +103,7 @@ Settings are loaded via `pydantic-settings` from environment variables (and `ser
 
 ### Sarvam Credential Setup
 
-Set `SARVAM_API_KEY` inside `services/voice-engine/.env` (never commit real keys). Unit and mocked integration tests run without any API key.
+Set `SARVAM_API_KEY` inside the project-root `.env` (never commit real keys). Unit and mocked integration tests run without any API key.
 
 ---
 

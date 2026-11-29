@@ -9,7 +9,7 @@ IMAGE_NAME="scalar-voice-engine:${IMAGE_TAG}"
 
 echo "==> 1. Validate Compose files"
 docker compose -f compose.dev.yaml config --quiet
-VOICE_ENGINE_ENV_FILE=./services/voice-engine/.env.production.example docker compose -f compose.production.yaml config --quiet
+VOICE_ENGINE_ENV_FILE=./.env.production.example docker compose -f compose.production.yaml config --quiet
 
 echo "==> 2. Run Ruff + Pytest (development container)"
 docker compose up -d voice-engine

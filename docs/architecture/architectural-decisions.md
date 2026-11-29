@@ -27,7 +27,7 @@
 
 ---
 
-## ADR-004: Isolated Environment File for Voice Engine (`services/voice-engine/.env`)
+## ADR-004: Isolated Environment File for Voice Engine (`services/voice-engine/.env`) — superseded
 
 - **Context:** The root `.env` file holds benchmark provider keys (`SARVAM_API_KEY`, `GROQ_API_KEY`), while the Voice Engine service must remain isolated from unrelated benchmark credentials.
 - **Decision:** Configure `compose.dev.yaml` to load `./services/voice-engine/.env`, keep root `.env` untouched, and use Pydantic `SettingsConfigDict(extra="ignore")` as defense-in-depth.
@@ -35,6 +35,8 @@
 - **Alternatives Considered:** Sharing root `.env` across both projects — rejected to preserve credential isolation.
 
 ---
+
+- **Superseded (Nov 2026):** the project now uses a single root `.env` (template `.env.example`) for every service; compose files load `./.env` with `required: false`, and production uses root `.env.production`.
 
 ## ADR-005: Python Stdlib Healthcheck in Container Image
 

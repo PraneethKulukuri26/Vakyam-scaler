@@ -17,7 +17,9 @@ class Settings(BaseSettings):
     """Application settings loaded from environment variables and optional .env files."""
 
     model_config = SettingsConfigDict(
-        env_file=".env",
+        # Single project-wide env file at the repo root (services/voice-engine/../../.env).
+        # In Docker, compose injects the same file via env_file, so this is only for local runs.
+        env_file=str(Path(__file__).resolve().parents[3] / ".env"),
         env_file_encoding="utf-8",
         extra="ignore",
         case_sensitive=False,

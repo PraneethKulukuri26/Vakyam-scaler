@@ -76,10 +76,10 @@ class MappedHttpError:
 
 
 SPEECH_KEY_NOT_SET = (
-    "Speech key not set. Add SARVAM_API_KEY to services/voice-engine/.env to enable voice input."
+    "Speech key not set. Add SARVAM_API_KEY to the root .env file to enable voice input."
 )
 AI_KEY_NOT_SET = (
-    "AI key not set. Add GEMINI_API_KEY to services/voice-engine/.env to enable this feature."
+    "AI key not set. Add GEMINI_API_KEY to the root .env file to enable this feature."
 )
 
 

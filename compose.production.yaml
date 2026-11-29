@@ -7,7 +7,7 @@ services:
     image: scalar-voice-engine:${VOICE_ENGINE_IMAGE_TAG:-0.1.0}
     container_name: scalar-voice-engine-prod
     env_file:
-      - ${VOICE_ENGINE_ENV_FILE:-./services/voice-engine/.env.production}
+      - ${VOICE_ENGINE_ENV_FILE:-./.env.production}
     expose:
       - "8000"
     networks:

@@ -35,8 +35,8 @@ Open **http://localhost:3000**. The first build takes a few minutes; later start
 ### Enable voice + AI (optional)
 
 ```bash
-cp services/voice-engine/.env.example services/voice-engine/.env
-# edit services/voice-engine/.env and set:
+cp .env.example .env
+# edit .env (project root) and set:
 #   SARVAM_API_KEY=...   (speech-to-text, https://www.sarvam.ai)
 #   GEMINI_API_KEY=...   (understanding, https://aistudio.google.com)
 docker compose up -d --force-recreate
@@ -103,7 +103,7 @@ Deeper design notes: [docs/architecture](docs/architecture/overview.md) · [Voic
 
 ## Configuration
 
-All settings have safe defaults. Copy [`services/voice-engine/.env.example`](services/voice-engine/.env.example) to `services/voice-engine/.env` only if you want to change them.
+There is **one** environment file for the whole project: `.env` at the repo root. All settings have safe defaults — copy [`.env.example`](.env.example) to `.env` only if you want to add keys or change something. Both `docker-compose.yml` and `compose.dev.yaml` read it; the app starts fine without it.
 
 | Variable | Default | Purpose |
 |---|---|---|
@@ -114,7 +114,7 @@ All settings have safe defaults. Copy [`services/voice-engine/.env.example`](ser
 | `AUTH_ENABLED` | `false` | API-key protection for the engine's own API. |
 | `RATE_LIMIT_REQUESTS` | `60` per minute | Per-client rate limit. |
 
-The root [`.env.example`](.env.example) is optional and only used for compose variable substitution and the benchmark tool.
+Production deployments use `.env.production` at the root (template: [`.env.production.example`](.env.production.example)) via `compose.production.yaml`.
 
 ---
 

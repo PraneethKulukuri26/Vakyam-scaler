@@ -53,10 +53,10 @@ See [deploy/nginx/voice-engine.conf](../../deploy/nginx/voice-engine.conf) for t
 1. **Host Prerequisites:** Linux VM (Ubuntu 22.04/24.04 or Debian 12+), Docker Engine `>= 24`, Docker Compose plugin `v2`, UFW/firewall permitting ports `80/443` only (blocking `8000`).
 2. **Checkout & Env Setup:**
    ```bash
-   cp services/voice-engine/.env.production.example services/voice-engine/.env.production
-   chmod 600 services/voice-engine/.env.production
+   cp .env.production.example .env.production
+   chmod 600 .env.production
    ```
-   Edit `services/voice-engine/.env.production` (or inject via host secret manager) setting real `SARVAM_API_KEY`, high-entropy `VOICE_ENGINE_API_KEYS` (`>= 32` random bytes), `CORS_ALLOWED_ORIGINS`, and `TRUSTED_PROXY_CIDRS`. Verify `APP_ENV=production` and `AUTH_ENABLED=true`.
+   Edit `.env.production` (or inject via host secret manager) setting real `SARVAM_API_KEY`, high-entropy `VOICE_ENGINE_API_KEYS` (`>= 32` random bytes), `CORS_ALLOWED_ORIGINS`, and `TRUSTED_PROXY_CIDRS`. Verify `APP_ENV=production` and `AUTH_ENABLED=true`.
 3. **TLS Certificates & Nginx Setup:** Place `fullchain.pem` and `privkey.pem` under `./deploy/nginx/certs/` (`chmod 600` on `privkey.pem`), or install [deploy/nginx/voice-engine.conf](../../deploy/nginx/voice-engine.conf) into host `/etc/nginx/sites-available/`.
 4. **Build Immutable Release Image & Start:**
    ```bash
@@ -82,7 +82,7 @@ See [deploy/nginx/voice-engine.conf](../../deploy/nginx/voice-engine.conf) for t
 ## 6. Updates & Rollback Procedures
 
 ### Deploying Updates
-1. Retain the currently running image tag (`docker tag scalar-voice-engine:0.1.0 scalar-voice-engine:rollback-0.1.0`) and back up `services/voice-engine/.env.production` outside git.
+1. Retain the currently running image tag (`docker tag scalar-voice-engine:0.1.0 scalar-voice-engine:rollback-0.1.0`) and back up `.env.production` outside git.
 2. Build/pull the new immutable tag (e.g., `VOICE_ENGINE_IMAGE_TAG=0.2.0`), run `./scripts/release-verify.sh 0.2.0`, and deploy:
    ```bash
    VOICE_ENGINE_IMAGE_TAG=0.2.0 docker compose -f compose.production.yaml up -d

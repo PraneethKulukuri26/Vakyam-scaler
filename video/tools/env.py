@@ -1,9 +1,8 @@
-"""Load API keys from the voice-engine .env without printing them."""
+"""Load API keys from the project-root .env without printing them."""
 from pathlib import Path
 def load():
     env = {}
-    for p in [Path(__file__).resolve().parents[2] / "services/voice-engine/.env",
-              Path(__file__).resolve().parents[2] / ".env"]:
+    for p in [Path(__file__).resolve().parents[2] / ".env"]:  # single project-root .env
         if p.exists():
             for line in p.read_text(encoding="utf-8").splitlines():
                 if "=" in line and not line.strip().startswith("#"):
