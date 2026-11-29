@@ -241,7 +241,14 @@ export function CreditBookSheet({
       }
       if (!attempt || !ok(attempt)) {
         void apiDeleteRecording(token, recordingId).catch(() => {});
-        setError(upload.deferred_transcription_error ? kl.voiceBusy : kl.failed);
+        const deferred = upload.deferred_transcription_error;
+        setError(
+          deferred?.code === "SPEECH_KEY_NOT_SET"
+            ? deferred.message
+            : deferred
+              ? kl.voiceBusy
+              : kl.failed,
+        );
         return;
       }
       afterRun(

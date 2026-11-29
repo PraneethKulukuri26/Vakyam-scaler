@@ -72,6 +72,12 @@ def _sanitize_error_for_persistence(exc: BaseException) -> tuple[str, str]:
         return ("PROVIDER_TIMEOUT_ERROR", "Upstream STT provider timed out.")
     if isinstance(exc, RequestTimeoutError):
         return (exc.error_code, exc.message)
+    if isinstance(exc, ProviderConfigurationError) and "API_KEY" in str(exc):
+        return (
+            "SPEECH_KEY_NOT_SET",
+            "Speech key not set. Add SARVAM_API_KEY to services/voice-engine/.env "
+            "to enable voice input.",
+        )
     if isinstance(exc, ProviderAuthenticationError | ProviderConfigurationError):
         return (exc.error_code, "Upstream STT provider authentication or configuration failed.")
     if isinstance(exc, ProviderQuotaExceededError):

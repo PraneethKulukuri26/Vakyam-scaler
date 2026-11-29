@@ -75,11 +75,34 @@ class MappedHttpError:
     headers: dict[str, str] | None = None
 
 
+SPEECH_KEY_NOT_SET = (
+    "Speech key not set. Add SARVAM_API_KEY to services/voice-engine/.env to enable voice input."
+)
+AI_KEY_NOT_SET = (
+    "AI key not set. Add GEMINI_API_KEY to services/voice-engine/.env to enable this feature."
+)
+
+
+def missing_key_message(exc: BaseException) -> str | None:
+    """Return a friendly "key not set" message when a provider key is simply missing."""
+    if isinstance(exc, ProviderConfigurationError) and "API_KEY" in str(exc):
+        return SPEECH_KEY_NOT_SET
+    code = getattr(exc, "error_code", "")
+    if code == "INTELLIGENCE_NOT_CONFIGURED" or (
+        isinstance(exc, LLMConfigurationError) and "not configured" in str(exc)
+    ):
+        return AI_KEY_NOT_SET
+    return None
+
+
 def map_scalar_error_to_http(exc: ScalarBaseError) -> MappedHttpError:
     """Map internal domain/application/infrastructure exceptions to HTTP responses.
 
     Never exposes raw vendor bodies, host filesystem paths, or secrets.
     """
+    key_msg = missing_key_message(exc)
+    if key_msg is not None:
+        return MappedHttpError(503, exc.error_code, key_msg)
     if isinstance(exc, UnauthorizedError):
         return MappedHttpError(
             401,
