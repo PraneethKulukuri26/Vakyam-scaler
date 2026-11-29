@@ -1,0 +1,154 @@
+# Vakyam — Just say it.
+
+**Vakyam is a voice-first record keeper for India.** Shopkeepers, field workers and families speak naturally — in Hindi, Telugu, Tamil, English or a mix of them — and Vakyam turns that speech into structured records: a credit book (udhaar khata), shopping lists and survey forms.
+
+> “रामू, दो किलो चीनी, अस्सी रुपये उधार। और लक्ष्मी ने पाँच सौ pay कर दिए।”
+> → **Ramu +₹80 credit** (sugar 2 kg) · **Lakshmi −₹500 paid** · balances updated.
+
+- **Live demo:** http://vakyam-esp.duckdns.org
+- **Demo video:** _see the YouTube link in the submission_
+
+---
+
+## Run it (one command)
+
+**Prerequisite:** [Docker Desktop](https://www.docker.com/products/docker-desktop/) (or Docker Engine + Compose v2).
+
+```bash
+git clone https://github.com/PraneethKulukuri26/Vakyam-scaler.git
+cd Vakyam-scaler
+docker compose up --build
+```
+
+Open **http://localhost:3000**. The first build takes a few minutes; later starts are fast.
+
+- **No API keys or `.env` file are needed to start.** The app, sign-up, workspaces, lists, credit book (typed entries) and forms library all work.
+- Features that need an AI provider show a clear message instead of failing, e.g. *“not configured (missing SARVAM_API_KEY)”*.
+- Stop with `Ctrl+C` or `docker compose down`. Add `-v` (`docker compose down -v`) to also wipe the saved data.
+
+### First steps in the app
+
+1. Click **Get started**, enter any email or mobile number, then choose a password (8+ characters) — this creates a local account.
+2. Pick your language and work type (onboarding), then open your workspace.
+3. Tap **Speak** (or **Type instead**) to add a list, open the **Credit book**, or tap **+** to create a survey form.
+
+### Enable voice + AI (optional)
+
+```bash
+cp services/voice-engine/.env.example services/voice-engine/.env
+# edit services/voice-engine/.env and set:
+#   SARVAM_API_KEY=...   (speech-to-text, https://www.sarvam.ai)
+#   GEMINI_API_KEY=...   (understanding, https://aistudio.google.com)
+docker compose up -d --force-recreate
+```
+
+---
+
+## What it does
+
+| Product | What you do | What Vakyam does |
+|---|---|---|
+| **Credit book (udhaar khata)** | Say who took what, or who paid — in any mix of languages | Finds each customer, records credit/payment with items, updates balances, keeps the exact words as proof, one-tap **Undo** |
+| **Asks instead of guessing** | Leave something out (“Ramesh took 1 kg sugar”) | Asks one short question (“How much did Ramesh take?”) — it never invents money amounts |
+| **WhatsApp statements** | Tap **Share** on a customer | Sends a link; the customer opens their live statement in a browser — no app install |
+| **Lists** | “2 kg rice, 1 litre oil, 6 eggs” | Builds or updates a shopping / stock / to-do list; tick items by voice |
+| **Instant survey forms** | Describe the form out loud, **photo a paper form**, or import an **ODK / KoboToolbox / SurveyCTO XLSForm** | Builds a draft form (sections, repeating groups, field types) for a quick check, then field workers **fill it by speaking**; answers that don't add up get a follow-up question |
+
+---
+
+## Architecture
+
+```text
+ Browser (phone or desktop)
+        │  http://localhost:3000
+        ▼
+ ┌──────────────────────────┐        ┌──────────────────────────────────────────┐
+ │ web  (nginx)             │  /api  │ voice-engine  (FastAPI, Python 3.11)     │
+ │ React + Vite build       ├───────▶│ audio validation · STT orchestration     │
+ │ apps/landing-page        │        │ credit book · lists · forms · auth       │
+ └──────────────────────────┘        │ SQLite on a Docker volume                │
+                                     └───────┬──────────────────────┬───────────┘
+                                             │ adapter              │ adapter
+                                             ▼                      ▼
+                                   Speech-to-text            Language understanding
+                                   Sarvam saaras (STT)       Google Gemini (structured JSON)
+```
+
+- **Provider-independent:** STT and LLM providers sit behind adapter interfaces (`voice_engine/adapters/outbound/`), so a vendor can be swapped without touching the apps.
+- **Structured validation:** every AI result is validated against a schema before anything is written; money is never guessed.
+- **Graceful without keys:** missing keys produce a 503 “not configured” response, never a crash.
+- Only port **3000** is published; the API is reachable through it at `/api/v1/...`.
+
+Deeper design notes: [docs/architecture](docs/architecture/overview.md) · [Voice Engine](docs/architecture/voice-engine.md) · [ADRs](docs/architecture/architectural-decisions.md) · [Roadmap](docs/architecture/implementation-roadmap.md)
+
+---
+
+## Project structure
+
+```text
+.
+├── docker-compose.yml          # ← one-command start: web (port 3000) + voice-engine
+├── Dockerfile                  # voice-engine image (production + development targets)
+├── apps/landing-page/          # React web app (Dockerfile + nginx.conf)
+├── services/voice-engine/      # FastAPI backend (+ tests, evaluation datasets)
+├── compose.dev.yaml            # backend dev stack with hot reload (API on :8000)
+├── compose.production.yaml     # hardened production stack
+├── deploy/nginx/               # reverse-proxy config for a VM deployment
+├── docs/                       # architecture, ADRs, deployment, research
+├── stt-benchmark/              # standalone Sarvam vs Groq STT benchmark (not used at runtime)
+└── video/                      # scripts that produced the demo video from the real app
+```
+
+---
+
+## Configuration
+
+All settings have safe defaults. Copy [`services/voice-engine/.env.example`](services/voice-engine/.env.example) to `services/voice-engine/.env` only if you want to change them.
+
+| Variable | Default | Purpose |
+|---|---|---|
+| `SARVAM_API_KEY` | _(empty)_ | Speech-to-text. Without it, voice input replies “not configured”. |
+| `GEMINI_API_KEY` | _(empty)_ | Credit book / list / form understanding. |
+| `SARVAM_MODEL` | `saaras:v4` | STT model. |
+| `GEMINI_MODEL` | see `.env.example` | LLM model. |
+| `AUTH_ENABLED` | `false` | API-key protection for the engine's own API. |
+| `RATE_LIMIT_REQUESTS` | `60` per minute | Per-client rate limit. |
+
+The root [`.env.example`](.env.example) is optional and only used for compose variable substitution and the benchmark tool.
+
+---
+
+## Development
+
+```bash
+# Backend with hot reload (API + Swagger at http://localhost:8000/docs)
+docker compose -f compose.dev.yaml up --build -d
+
+# Frontend dev server (proxies /api to :8000)
+npm --prefix apps/landing-page install
+npm --prefix apps/landing-page run dev        # http://localhost:5173
+
+# Tests and lint (inside the dev container)
+docker compose -f compose.dev.yaml exec voice-engine pytest
+docker compose -f compose.dev.yaml exec voice-engine ruff check .
+```
+
+Both stacks use the same Compose project name, so stop one (`docker compose down`) before starting the other.
+
+---
+
+## What it depends on
+
+| Dependency | Used for | If it gets expensive or goes down |
+|---|---|---|
+| **Sarvam** (saaras STT) | Indian-language and code-mixed speech-to-text | Swap the STT adapter (e.g. Groq Whisper — see `stt-benchmark/`); typed input keeps working |
+| **Google Gemini** (Flash Lite) | Turning text into validated, structured actions | Swap the LLM adapter; schemas and validation stay the same |
+| **SQLite** | Local storage on a Docker volume | Repository interfaces allow moving to Postgres |
+
+---
+
+## Troubleshooting
+
+- **Port 3000 already in use:** stop the other app, or change `"3000:80"` in `docker-compose.yml` to e.g. `"3001:80"`.
+- **Voice says “not configured”:** add keys as described in *Enable voice + AI*, then `docker compose up -d --force-recreate`.
+- **Microphone blocked:** browsers only allow the mic on `localhost` or HTTPS — open the app via `http://localhost:3000`, not a LAN IP.

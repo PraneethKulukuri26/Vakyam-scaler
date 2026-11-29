@@ -1,0 +1,8 @@
+# Generated media and local-only files
+audio/
+capture/
+frames/
+out/
+tools/node_modules/
+tools/demo-account.json
+scenes/frames.js

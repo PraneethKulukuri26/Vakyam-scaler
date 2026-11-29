@@ -1,0 +1,306 @@
+{
+  "summary": {
+    "overall": {
+      "cases": 12,
+      "field_recall": 0.989,
+      "field_precision": 1.0,
+      "member_count_accuracy": 1.0,
+      "hallucinated_values": 0,
+      "failed_requests": 0,
+      "median_latency_ms": 5419
+    },
+    "by_language": {
+      "en": {
+        "cases": 5,
+        "field_recall": 0.969,
+        "field_precision": 1.0,
+        "member_count_accuracy": 1.0,
+        "hallucinated_values": 0,
+        "failed_requests": 0,
+        "median_latency_ms": 11681
+      },
+      "hi": {
+        "cases": 3,
+        "field_recall": 1.0,
+        "field_precision": 1.0,
+        "member_count_accuracy": 1.0,
+        "hallucinated_values": 0,
+        "failed_requests": 0,
+        "median_latency_ms": 9468
+      },
+      "te": {
+        "cases": 4,
+        "field_recall": 1.0,
+        "field_precision": 1.0,
+        "member_count_accuracy": 1.0,
+        "hallucinated_values": 0,
+        "failed_requests": 0,
+        "median_latency_ms": 3877
+      }
+    }
+  },
+  "cases": [
+    {
+      "correct": 24,
+      "written": 24,
+      "expected": 24,
+      "member_count_ok": true,
+      "members_expected": 4,
+      "members_actual": 4,
+      "hallucinations": [],
+      "errors": [],
+      "id": "hh_en_basic",
+      "language": "en",
+      "turns": 1,
+      "latency_ms": [
+        11681
+      ],
+      "failure": null,
+      "questions": [],
+      "states": {}
+    },
+    {
+      "correct": 12,
+      "written": 12,
+      "expected": 13,
+      "member_count_ok": true,
+      "members_expected": 3,
+      "members_actual": 3,
+      "hallucinations": [],
+      "errors": [
+        "members.0.sex: expected 'M', got None"
+      ],
+      "id": "hh_en_correction",
+      "language": "en",
+      "turns": 2,
+      "latency_ms": [
+        18055,
+        2093
+      ],
+      "failure": null,
+      "questions": [
+        "Member 1 · Head · 62 · Sex?",
+        "Member 1 · Head · 62 · Has Aadhaar?"
+      ],
+      "states": {}
+    },
+    {
+      "correct": 18,
+      "written": 18,
+      "expected": 19,
+      "member_count_ok": true,
+      "members_expected": 3,
+      "members_actual": 3,
+      "hallucinations": [],
+      "errors": [
+        "household.ration_card_type: expected 'NONE', got None"
+      ],
+      "id": "hh_en_except",
+      "language": "en",
+      "turns": 1,
+      "latency_ms": [
+        28458
+      ],
+      "failure": null,
+      "questions": [
+        "Village / area?"
+      ],
+      "states": {}
+    },
+    {
+      "correct": 9,
+      "written": 9,
+      "expected": 9,
+      "member_count_ok": true,
+      "members_expected": 2,
+      "members_actual": 2,
+      "hallucinations": [],
+      "errors": [],
+      "id": "hh_en_vague",
+      "language": "en",
+      "turns": 1,
+      "latency_ms": [
+        4170
+      ],
+      "failure": null,
+      "questions": [
+        "Village / area?",
+        "Member 1 · Head · 31 · Has Aadhaar?"
+      ],
+      "states": {}
+    },
+    {
+      "correct": 23,
+      "written": 23,
+      "expected": 23,
+      "member_count_ok": true,
+      "members_expected": 5,
+      "members_actual": 5,
+      "hallucinations": [],
+      "errors": [],
+      "id": "hh_te_basic",
+      "language": "te",
+      "turns": 1,
+      "latency_ms": [
+        5419
+      ],
+      "failure": null,
+      "questions": [
+        "సభ్యుడు 1 · కుటుంబ పెద్ద · 50 · ఆధార్ ఉందా?",
+        "సభ్యుడు 2 · భార్య / భర్త · 45 · ఆధార్ ఉందా?"
+      ],
+      "states": {}
+    },
+    {
+      "correct": 22,
+      "written": 22,
+      "expected": 22,
+      "member_count_ok": true,
+      "members_expected": 4,
+      "members_actual": 4,
+      "hallucinations": [],
+      "errors": [],
+      "id": "hh_te_codemix",
+      "language": "te",
+      "turns": 1,
+      "latency_ms": [
+        3981
+      ],
+      "failure": null,
+      "questions": [],
+      "states": {}
+    },
+    {
+      "correct": 15,
+      "written": 15,
+      "expected": 15,
+      "member_count_ok": true,
+      "members_expected": 3,
+      "members_actual": 3,
+      "hallucinations": [],
+      "errors": [],
+      "id": "hh_te_correction",
+      "language": "te",
+      "turns": 2,
+      "latency_ms": [
+        3877,
+        2061
+      ],
+      "failure": null,
+      "questions": [
+        "గ్రామం / ప్రాంతం?"
+      ],
+      "states": {}
+    },
+    {
+      "correct": 14,
+      "written": 14,
+      "expected": 14,
+      "member_count_ok": true,
+      "members_expected": 3,
+      "members_actual": 3,
+      "hallucinations": [],
+      "errors": [],
+      "id": "hh_te_numbers",
+      "language": "te",
+      "turns": 1,
+      "latency_ms": [
+        3129
+      ],
+      "failure": null,
+      "questions": [
+        "సభ్యుడు 1 · కుటుంబ పెద్ద · 35 · ఆధార్ ఉందా?",
+        "సభ్యుడు 2 · సోదరుడు · 28 · ఆధార్ ఉందా?"
+      ],
+      "states": {}
+    },
+    {
+      "correct": 20,
+      "written": 20,
+      "expected": 20,
+      "member_count_ok": true,
+      "members_expected": 4,
+      "members_actual": 4,
+      "hallucinations": [],
+      "errors": [],
+      "id": "hh_hi_basic",
+      "language": "hi",
+      "turns": 1,
+      "latency_ms": [
+        6969
+      ],
+      "failure": null,
+      "questions": [
+        "सदस्य 1 · मुखिया · 42 · आधार है?",
+        "सदस्य 2 · पत्नी / पति · 38 · आधार है?"
+      ],
+      "states": {}
+    },
+    {
+      "correct": 20,
+      "written": 20,
+      "expected": 20,
+      "member_count_ok": true,
+      "members_expected": 4,
+      "members_actual": 4,
+      "hallucinations": [],
+      "errors": [],
+      "id": "hh_hi_except",
+      "language": "hi",
+      "turns": 1,
+      "latency_ms": [
+        9468
+      ],
+      "failure": null,
+      "questions": [
+        "गाँव / इलाका?"
+      ],
+      "states": {}
+    },
+    {
+      "correct": 10,
+      "written": 10,
+      "expected": 10,
+      "member_count_ok": true,
+      "members_expected": 2,
+      "members_actual": 2,
+      "hallucinations": [],
+      "errors": [],
+      "id": "hh_hi_correction",
+      "language": "hi",
+      "turns": 2,
+      "latency_ms": [
+        3320,
+        14384
+      ],
+      "failure": null,
+      "questions": [
+        "सदस्य 1 · मुखिया · 30 · आधार है?",
+        "सदस्य 2 · बहन · 26 · आधार है?"
+      ],
+      "states": {}
+    },
+    {
+      "correct": 0,
+      "written": 0,
+      "expected": 0,
+      "member_count_ok": true,
+      "members_expected": 0,
+      "members_actual": 0,
+      "hallucinations": [],
+      "errors": [],
+      "id": "hh_en_no_info",
+      "language": "en",
+      "turns": 1,
+      "latency_ms": [
+        9055
+      ],
+      "failure": null,
+      "questions": [
+        "Tell me about each Member.",
+        "Village / area?"
+      ],
+      "states": {}
+    }
+  ]
+}

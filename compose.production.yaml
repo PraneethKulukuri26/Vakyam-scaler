@@ -1,0 +1,81 @@
+services:
+  voice-engine:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: production
+    image: scalar-voice-engine:${VOICE_ENGINE_IMAGE_TAG:-0.1.0}
+    container_name: scalar-voice-engine-prod
+    env_file:
+      - ${VOICE_ENGINE_ENV_FILE:-./services/voice-engine/.env.production}
+    expose:
+      - "8000"
+    networks:
+      - scalar_internal
+    volumes:
+      - scalar_audio_tmp:/tmp/scalar-audio
+      - scalar_prod_data:/tmp/scalar-data
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=64m
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    mem_limit: 512m
+    cpus: "1.0"
+    pids_limit: 128
+    restart: unless-stopped
+    command:
+      - uvicorn
+      - voice_engine.main:app
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8000"
+      - --workers
+      - "1"
+      - --no-server-header
+      - --timeout-keep-alive
+      - "5"
+      - --timeout-graceful-shutdown
+      - "30"
+    healthcheck:
+      test: ["CMD", "python", "-m", "voice_engine.healthcheck"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+  reverse-proxy:
+    image: nginx:1.27-alpine
+    container_name: scalar-voice-engine-proxy
+    profiles: ["proxy"]
+    depends_on:
+      voice-engine:
+        condition: service_healthy
+    ports:
+      - "80:80"
+      - "443:443"
+    networks:
+      - scalar_internal
+    volumes:
+      - ./deploy/nginx/voice-engine.conf:/etc/nginx/conf.d/default.conf:ro
+      - ${TLS_CERTS_DIR:-./deploy/nginx/certs}:/etc/nginx/certs:ro
+    read_only: true
+    tmpfs:
+      - /var/cache/nginx:rw,noexec,nosuid,nodev,size=32m
+      - /var/run:rw,noexec,nosuid,nodev,size=8m
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 128m
+    cpus: "0.5"
+    restart: unless-stopped
+
+networks:
+  scalar_internal:
+    driver: bridge
+
+volumes:
+  scalar_audio_tmp:
+  scalar_prod_data:

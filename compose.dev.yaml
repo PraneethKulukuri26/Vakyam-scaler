@@ -1,0 +1,45 @@
+services:
+  voice-engine:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: development
+    container_name: scalar-voice-engine
+    env_file:
+      - path: ./services/voice-engine/.env
+        required: false
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./services/voice-engine/voice_engine:/app/voice_engine
+      - ./services/voice-engine/evaluation:/app/evaluation
+      - ./services/voice-engine/tests:/app/tests
+      - ./services/voice-engine/pyproject.toml:/app/pyproject.toml:ro
+      - scalar_dev_data:/tmp/scalar-data
+    command:
+      - uvicorn
+      - voice_engine.main:app
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8000"
+      - --no-server-header
+      - --timeout-keep-alive
+      - "5"
+      - --reload
+      - --reload-dir
+      - /app/voice_engine
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 512m
+    cpus: "1.0"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-m", "voice_engine.healthcheck"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+volumes:
+  scalar_dev_data:

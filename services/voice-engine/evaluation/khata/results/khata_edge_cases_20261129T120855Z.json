@@ -1,0 +1,66 @@
+{
+  "summary": {
+    "passed": 3,
+    "total": 3,
+    "by_group": {
+      "customers": "3/3"
+    }
+  },
+  "cases": [
+    {
+      "id": "en_cross_script_existing",
+      "group": "customers",
+      "lang": "te",
+      "said": "Ramesh paid 100",
+      "ok": true,
+      "problems": [],
+      "latency_ms": 2865,
+      "status": "applied",
+      "summary": "రమేష్ 100 రూపాయలు చెల్లించారు.",
+      "rejected": [],
+      "changes": [
+        {
+          "type": "entry_added",
+          "customer_name": "రమేష్",
+          "kind": "payment",
+          "amount_paise": 10000,
+          "occurred_at": "2026-11-29T12:08:45.655459+00:00"
+        }
+      ]
+    },
+    {
+      "id": "te_nickname_anna_existing",
+      "group": "customers",
+      "lang": "te",
+      "said": "రమేష్ అన్న నూట యాభై కట్టాడు",
+      "ok": true,
+      "problems": [],
+      "latency_ms": 1965,
+      "status": "applied",
+      "summary": "రమేష్ 150 రూపాయలు చెల్లించాడు.",
+      "rejected": [],
+      "changes": [
+        {
+          "type": "entry_added",
+          "customer_name": "Ramesh",
+          "kind": "payment",
+          "amount_paise": 15000,
+          "occurred_at": "2026-11-29T12:08:50.652922+00:00"
+        }
+      ]
+    },
+    {
+      "id": "te_no_name_given",
+      "group": "customers",
+      "lang": "te",
+      "said": "ఎవరో వంద రూపాయలు అప్పు తీసుకున్నారు",
+      "ok": true,
+      "problems": [],
+      "latency_ms": 1714,
+      "status": "no_op",
+      "summary": "ఎవరో 100 రూపాయలు అప్పు తీసుకున్నారు, కానీ పేరు తెలియదు.",
+      "rejected": [],
+      "changes": []
+    }
+  ]
+}

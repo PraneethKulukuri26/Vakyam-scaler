@@ -1,0 +1,216 @@
+[
+  {
+    "id": "hh_en_basic",
+    "template": "household_survey",
+    "language": "en",
+    "turns": [
+      "This is house number 12-4 in Kondapur village. We are four people. My name is Ramesh, I am 45, I work as a farmer. My wife Sunitha is 40, she is a housewife. Our son Kiran is 19 and studying degree, and our daughter Divya is 15 in tenth class. We have a BPL card and all of us have Aadhaar."
+    ],
+    "expect": {
+      "household": {"village": "Kondapur", "house_number": "12-4", "declared_member_count": 4, "ration_card_type": "BPL"},
+      "members": [
+        {"name": "Ramesh", "relation_to_head": "HEAD", "sex": "M", "age": 45, "occupation": "farmer", "has_aadhaar": true},
+        {"name": "Sunitha", "relation_to_head": "SPOUSE", "sex": "F", "age": 40, "occupation": "housewife", "has_aadhaar": true},
+        {"name": "Kiran", "relation_to_head": "SON", "sex": "M", "age": 19, "has_aadhaar": true},
+        {"name": "Divya", "relation_to_head": "DAUGHTER", "sex": "F", "age": 15, "has_aadhaar": true}
+      ]
+    },
+    "optional": ["members.*.marital_status", "members.*.education", "members.*.occupation", "members.*.has_ration_card"],
+    "must_be_empty": ["members.*.has_passport"]
+  },
+  {
+    "id": "hh_en_correction",
+    "template": "household_survey",
+    "language": "en",
+    "turns": [
+      "Village is Pedda Amberpet. Head is Venkat, 60 years. His wife Lakshmi is 52. Grandson Arjun is 8.",
+      "Sorry, Venkat is not 60, he is 62. And Lakshmi is widowed? No no, she is married."
+    ],
+    "expect": {
+      "household": {"village": "Pedda Amberpet"},
+      "members": [
+        {"name": "Venkat", "relation_to_head": "HEAD", "sex": "M", "age": 62},
+        {"name": "Lakshmi", "relation_to_head": "SPOUSE", "sex": "F", "age": 52, "marital_status": "MARRIED"},
+        {"name": "Arjun", "relation_to_head": "GRANDCHILD", "sex": "M", "age": 8}
+      ]
+    },
+    "optional": ["members.*.marital_status"],
+    "must_be_empty": ["household.ration_card_type", "household.house_number", "members.*.has_aadhaar"]
+  },
+  {
+    "id": "hh_en_except",
+    "template": "household_survey",
+    "language": "en",
+    "turns": [
+      "Three members. Head is Abdul Rahim, 58, tailor. His wife Fatima, around 50. Their daughter-in-law Ayesha, 27, graduate. Everyone has Aadhaar except Fatima. No ration card."
+    ],
+    "expect": {
+      "household": {"declared_member_count": 3, "ration_card_type": "NONE"},
+      "members": [
+        {"name": "Abdul Rahim", "relation_to_head": "HEAD", "sex": "M", "age": 58, "occupation": "tailor", "has_aadhaar": true},
+        {"name": "Fatima", "relation_to_head": "SPOUSE", "sex": "F", "age": 50, "has_aadhaar": false},
+        {"name": "Ayesha", "relation_to_head": "DAUGHTER_IN_LAW", "sex": "F", "age": 27, "education": "GRADUATE", "has_aadhaar": true}
+      ]
+    },
+    "optional": ["members.*.marital_status", "members.*.has_ration_card"],
+    "must_be_empty": ["household.village", "members.*.has_passport"]
+  },
+  {
+    "id": "hh_en_vague",
+    "template": "household_survey",
+    "language": "en",
+    "turns": [
+      "It's me and my mother. I'm Priya, 31, software job. Mother's name is Kamala, she is maybe 65 or so, she is a widow. We have an APL card."
+    ],
+    "expect": {
+      "household": {"ration_card_type": "APL"},
+      "members": [
+        {"name": "Priya", "relation_to_head": "HEAD", "sex": "F", "age": 31},
+        {"name": "Kamala", "relation_to_head": "MOTHER", "sex": "F", "age": 65, "marital_status": "WIDOWED"}
+      ]
+    },
+    "optional": ["members.*.occupation", "members.*.marital_status", "household.declared_member_count"],
+    "must_be_empty": ["household.village", "members.*.has_aadhaar"]
+  },
+  {
+    "id": "hh_te_basic",
+    "template": "household_survey",
+    "language": "te",
+    "turns": [
+      "మా ఊరు శంకర్‌పల్లి. ఇంట్లో ఐదుగురు ఉంటాం. నా పేరు శ్రీనివాస్, నా వయసు 50, వ్యవసాయం చేస్తాను. నా భార్య పద్మ, 45 ఏళ్ళు. మా అమ్మ సరోజ, 72 ఏళ్ళు. కొడుకు రాజు 22, కూతురు స్వాతి 18. మాకు తెల్ల రేషన్ కార్డు ఉంది."
+    ],
+    "expect": {
+      "household": {"village": "శంకర్‌పల్లి", "declared_member_count": 5, "ration_card_type": "BPL"},
+      "members": [
+        {"name": "శ్రీనివాస్", "relation_to_head": "HEAD", "sex": "M", "age": 50},
+        {"name": "పద్మ", "relation_to_head": "SPOUSE", "sex": "F", "age": 45},
+        {"name": "సరోజ", "relation_to_head": "MOTHER", "sex": "F", "age": 72},
+        {"name": "రాజు", "relation_to_head": "SON", "sex": "M", "age": 22},
+        {"name": "స్వాతి", "relation_to_head": "DAUGHTER", "sex": "F", "age": 18}
+      ]
+    },
+    "optional": ["members.*.occupation", "members.*.marital_status"],
+    "must_be_empty": ["members.*.has_aadhaar", "members.*.has_passport"]
+  },
+  {
+    "id": "hh_te_codemix",
+    "template": "household_survey",
+    "language": "te",
+    "turns": [
+      "House number 4-56, village కొత్తపేట. ఇంటి పెద్ద రవి, age 38, auto driver. Wife లత 34. ఇద్దరు పిల్లలు, బాబు సాయి 10 years, పాప దీప 6 years. అందరికీ Aadhaar card ఉంది."
+    ],
+    "expect": {
+      "household": {"house_number": "4-56", "village": "కొత్తపేట"},
+      "members": [
+        {"name": "రవి", "relation_to_head": "HEAD", "sex": "M", "age": 38, "occupation": "auto driver", "has_aadhaar": true},
+        {"name": "లత", "relation_to_head": "SPOUSE", "sex": "F", "age": 34, "has_aadhaar": true},
+        {"name": "సాయి", "relation_to_head": "SON", "sex": "M", "age": 10, "has_aadhaar": true},
+        {"name": "దీప", "relation_to_head": "DAUGHTER", "sex": "F", "age": 6, "has_aadhaar": true}
+      ]
+    },
+    "optional": ["members.*.occupation", "members.*.marital_status", "household.declared_member_count"],
+    "must_be_empty": ["household.ration_card_type"]
+  },
+  {
+    "id": "hh_te_correction",
+    "template": "household_survey",
+    "language": "te",
+    "turns": [
+      "ఇంటి పెద్ద పేరు నారాయణ, 65 ఏళ్ళు. భార్య అనసూయ 60. కోడలు జ్యోతి 30.",
+      "కాదు, నారాయణ వయసు 68. జ్యోతి కి ఆధార్ ఉంది, మిగతా వాళ్ళకి లేదు."
+    ],
+    "expect": {
+      "household": {},
+      "members": [
+        {"name": "నారాయణ", "relation_to_head": "HEAD", "sex": "M", "age": 68, "has_aadhaar": false},
+        {"name": "అనసూయ", "relation_to_head": "SPOUSE", "sex": "F", "age": 60, "has_aadhaar": false},
+        {"name": "జ్యోతి", "relation_to_head": "DAUGHTER_IN_LAW", "sex": "F", "age": 30, "has_aadhaar": true}
+      ]
+    },
+    "optional": ["members.*.marital_status"],
+    "must_be_empty": ["household.village", "household.ration_card_type"]
+  },
+  {
+    "id": "hh_te_numbers",
+    "template": "household_survey",
+    "language": "te",
+    "turns": [
+      "మా గ్రామం మొయినాబాద్. మేము ముగ్గురం. నేను మహేష్, ముప్పై ఐదు ఏళ్ళు. నా తమ్ముడు సురేష్ ఇరవై ఎనిమిది. మా నాన్న యాదయ్య డెబ్బై. ఎవరికీ రేషన్ కార్డు లేదు."
+    ],
+    "expect": {
+      "household": {"village": "మొయినాబాద్", "declared_member_count": 3},
+      "members": [
+        {"name": "మహేష్", "relation_to_head": "HEAD", "sex": "M", "age": 35},
+        {"name": "సురేష్", "relation_to_head": "BROTHER", "sex": "M", "age": 28},
+        {"name": "యాదయ్య", "relation_to_head": "FATHER", "sex": "M", "age": 70}
+      ]
+    },
+    "optional": ["household.ration_card_type", "members.*.has_ration_card", "members.*.marital_status"],
+    "must_be_empty": ["members.*.has_aadhaar"]
+  },
+  {
+    "id": "hh_hi_basic",
+    "template": "household_survey",
+    "language": "hi",
+    "turns": [
+      "हमारा गाँव रामपुर है, मकान नंबर 33. घर में चार लोग हैं. मैं सुरेश, उम्र 42, दुकान चलाता हूँ. पत्नी गीता 38. बेटा अमन 16, दसवीं में पढ़ता है. और मेरी माँ शांति 68, वो विधवा हैं. हमारे पास BPL कार्ड है."
+    ],
+    "expect": {
+      "household": {"village": "रामपुर", "house_number": "33", "declared_member_count": 4, "ration_card_type": "BPL"},
+      "members": [
+        {"name": "सुरेश", "relation_to_head": "HEAD", "sex": "M", "age": 42},
+        {"name": "गीता", "relation_to_head": "SPOUSE", "sex": "F", "age": 38},
+        {"name": "अमन", "relation_to_head": "SON", "sex": "M", "age": 16},
+        {"name": "शांति", "relation_to_head": "MOTHER", "sex": "F", "age": 68, "marital_status": "WIDOWED"}
+      ]
+    },
+    "optional": ["members.*.occupation", "members.*.marital_status", "members.*.education"],
+    "must_be_empty": ["members.*.has_aadhaar"]
+  },
+  {
+    "id": "hh_hi_except",
+    "template": "household_survey",
+    "language": "hi",
+    "turns": [
+      "मुखिया का नाम रमेश यादव, 55 साल, किसान. पत्नी सुनीता 50. बहू पूजा 25. पोती खुशी 3 साल. सबके पास आधार है, सिर्फ़ खुशी का नहीं बना."
+    ],
+    "expect": {
+      "household": {},
+      "members": [
+        {"name": "रमेश यादव", "relation_to_head": "HEAD", "sex": "M", "age": 55, "has_aadhaar": true},
+        {"name": "सुनीता", "relation_to_head": "SPOUSE", "sex": "F", "age": 50, "has_aadhaar": true},
+        {"name": "पूजा", "relation_to_head": "DAUGHTER_IN_LAW", "sex": "F", "age": 25, "has_aadhaar": true},
+        {"name": "खुशी", "relation_to_head": "GRANDCHILD", "sex": "F", "age": 3, "has_aadhaar": false}
+      ]
+    },
+    "optional": ["members.*.occupation", "members.*.marital_status"],
+    "must_be_empty": ["household.village", "household.ration_card_type"]
+  },
+  {
+    "id": "hh_hi_correction",
+    "template": "household_survey",
+    "language": "hi",
+    "turns": [
+      "गाँव सोनपुर. मैं राजेश, 30 साल. मेरी बहन नेहा 24.",
+      "माफ़ कीजिए, नेहा 26 की है, 24 नहीं. और हमारे पास अंत्योदय कार्ड है."
+    ],
+    "expect": {
+      "household": {"village": "सोनपुर", "ration_card_type": "AAY"},
+      "members": [
+        {"name": "राजेश", "relation_to_head": "HEAD", "sex": "M", "age": 30},
+        {"name": "नेहा", "relation_to_head": "SISTER", "sex": "F", "age": 26}
+      ]
+    },
+    "optional": ["members.*.marital_status"],
+    "must_be_empty": ["members.*.has_aadhaar"]
+  },
+  {
+    "id": "hh_en_no_info",
+    "template": "household_survey",
+    "language": "en",
+    "turns": ["Hello, can you hear me? Let me first go and get my glasses."],
+    "expect": {"household": {}, "members": []},
+    "optional": [],
+    "must_be_empty": ["household.village", "household.ration_card_type", "household.declared_member_count"]
+  }
+]

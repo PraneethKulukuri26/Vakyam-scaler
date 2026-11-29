@@ -1,0 +1,1 @@
+"""Architecture invariant tests package."""

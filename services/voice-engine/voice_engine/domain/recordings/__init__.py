@@ -1,0 +1,61 @@
+"""Pure domain models, lifecycle rules, and exceptions for workspace recordings."""
+
+from voice_engine.domain.recordings.entities import (
+    ListRecordingLink,
+    ListRevisionProvenance,
+    Recording,
+    RecordingTranscriptionAttempt,
+    RecordingWithHistory,
+)
+from voice_engine.domain.recordings.exceptions import (
+    InvalidRecordingTransitionError,
+    RecordingAlreadyTranscribedError,
+    RecordingDeletionPendingError,
+    RecordingDomainError,
+    RecordingLinkConflictError,
+    RecordingLinkValidationError,
+    RecordingNotFoundError,
+    RecordingStorageError,
+    RecordingTranscriptionInProgressError,
+    RecordingUploadInProgressError,
+    RecordingWriteConflictError,
+    UserDeletionInProgressError,
+    WorkspaceDeletionInProgressError,
+)
+from voice_engine.domain.recordings.lifecycle import (
+    ParentLifecycleStatus,
+    RecordingLinkType,
+    RecordingStatus,
+    TranscriptionAttemptStatus,
+    validate_can_begin_attempt,
+    validate_can_mark_delete_pending,
+    validate_link_type_revision_rule,
+)
+
+__all__ = [
+    "InvalidRecordingTransitionError",
+    "ListRecordingLink",
+    "ListRevisionProvenance",
+    "ParentLifecycleStatus",
+    "Recording",
+    "RecordingAlreadyTranscribedError",
+    "RecordingDeletionPendingError",
+    "RecordingDomainError",
+    "RecordingLinkConflictError",
+    "RecordingLinkType",
+    "RecordingLinkValidationError",
+    "RecordingNotFoundError",
+    "RecordingStatus",
+    "RecordingStorageError",
+    "RecordingTranscriptionAttempt",
+    "RecordingTranscriptionInProgressError",
+    "RecordingUploadInProgressError",
+    "RecordingWithHistory",
+    "RecordingWriteConflictError",
+    "TranscriptionAttemptStatus",
+    "UserDeletionInProgressError",
+    "WorkspaceDeletionInProgressError",
+    "validate_can_begin_attempt",
+    "validate_can_mark_delete_pending",
+    "validate_link_type_revision_rule",
+]

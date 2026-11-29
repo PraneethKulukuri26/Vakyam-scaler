@@ -1,0 +1,113 @@
+{
+ "narrator": {
+  "speaker": "priya",
+  "lang": "en-IN",
+  "pace": 1.05
+ },
+ "lines": [
+  {
+   "id": "v01",
+   "text": "Every day, small shopkeepers manage dozens of transactions. Who bought what? Who paid? Who still owes money?"
+  },
+  {
+   "id": "v02",
+   "text": "Traditional apps expect typing, forms, and English. But when your hands are busy, even a simple entry becomes difficult."
+  },
+  {
+   "id": "v03",
+   "text": "What if you could simply speak? Meet Vakyam. Just say it. Vakyam writes it down."
+  },
+  {
+   "id": "v04",
+   "text": "Speak naturally in your language, even mixing languages in the same sentence."
+  },
+  {
+   "id": "v05",
+   "text": "Vakyam understands the transaction, identifies the customer, records the credit or payment, and updates the balance."
+  },
+  {
+   "id": "v06",
+   "text": "And when information is missing, Vakyam does not guess. It asks. Because a financial record should never depend on an AI-generated assumption."
+  },
+  {
+   "id": "v07",
+   "text": "Customers can access their own account statements through a simple WhatsApp link. No separate app installation required."
+  },
+  {
+   "id": "v08",
+   "text": "The same voice engine can power shopping lists and household surveys, turning everyday speech into structured information."
+  },
+  {
+   "id": "v09",
+   "text": "Need a survey? Just describe it, and Vakyam builds the form instantly."
+  },
+  {
+   "id": "v10",
+   "text": "Have a paper form? Take a photo. Vakyam turns it into a voice form. ODK and Kobo Toolbox forms import too."
+  },
+  {
+   "id": "v11",
+   "text": "Field workers fill it by speaking, and Vakyam asks follow-up questions when the answers don't add up."
+  },
+  {
+   "id": "v12",
+   "text": "Under the hood, Vakyam combines multilingual speech recognition, language understanding, structured validation, and a provider-independent architecture. Our replaceable provider adapters let us evolve without rebuilding the entire system."
+  },
+  {
+   "id": "v13",
+   "text": "Less typing. Less confusion. More time for the work that matters. Vakyam. Just say it."
+  }
+ ],
+ "shopkeeper": {
+  "speaker": "vijay",
+  "lang": "te-IN",
+  "pace": 1.0
+ },
+ "speech": [
+  {
+   "id": "s01",
+   "text": "రాము రెండు కేజీల పంచదార, ఎనభై రూపాయలు అప్పు. లక్ష్మి ఐదు వందలు ఇచ్చింది.",
+   "caption": "Ramu: 2 kg sugar, ₹80 on credit. Lakshmi paid ₹500."
+  },
+  {
+   "id": "s02",
+   "text": "రమేష్ ఒక కేజీ పంచదార తీసుకున్నాడు.",
+   "caption": "Ramesh took 1 kg sugar."
+  },
+  {
+   "id": "s03",
+   "speaker": "priya",
+   "lang": "hi-IN",
+   "text": "दो किलो चावल, एक लीटर तेल, छह अंडे और एक पैकेट दूध।",
+   "caption": "2 kg rice, 1 litre oil, 6 eggs and a packet of milk."
+  },
+  {
+   "id": "s04",
+   "speaker": "kavitha",
+   "lang": "te-IN",
+   "text": "మా ఇంట్లో నలుగురు ఉంటారు. నా పేరు సునీత, వయసు ముప్పై ఎనిమిది. మా ఆయన రమేష్, నలభై రెండు. ఇద్దరు పిల్లలు బడికి వెళ్తారు.",
+   "caption": "Four of us live here. I'm Sunitha, 38. My husband Ramesh, 42. Two children go to school."
+  },
+  {
+   "id": "s05",
+   "speaker": "kavya",
+   "lang": "en-IN",
+   "text": "Make a child nutrition survey. Mother's name, village and phone number. For each child: name, age, weight, and whether they are vaccinated.",
+   "caption": "Make a child nutrition survey..."
+  },
+  {
+   "id": "h01",
+   "speaker": "rahul",
+   "lang": "hi-IN",
+   "text": "रामू, दो किलो चीनी, अस्सी रुपये उधार। और लक्ष्मी ने पाँच सौ पे कर दिए।",
+   "caption": "Ramu: 2 kg sugar, ₹80 on credit. And Lakshmi paid ₹500."
+  },
+  {
+   "id": "h02",
+   "speaker": "rahul",
+   "lang": "hi-IN",
+   "text": "रमेश एक किलो चीनी ले गया।",
+   "caption": "Ramesh took 1 kg sugar."
+  }
+ ]
+}

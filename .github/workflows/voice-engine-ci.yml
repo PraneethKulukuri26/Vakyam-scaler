@@ -1,0 +1,85 @@
+name: Scalar Voice Engine CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  verify-and-build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: services/voice-engine
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Voice Engine dev dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+
+      - name: Ruff lint and format verification
+        run: |
+          ruff check .
+          ruff format --check .
+
+      - name: Unit, architecture, contract, integration, security, and evaluation suites
+        run: |
+          pytest tests/unit -v
+          pytest tests/architecture -v
+          pytest tests/integration -v
+          pytest tests/evaluation -v
+          pytest tests/performance -v
+          python -m evaluation.cli validate --manifest evaluation/datasets/dev_fixture/manifest.json
+          python -m evaluation.cli run --manifest evaluation/datasets/dev_fixture/manifest.json --output-dir /tmp/ci-eval-reports
+
+      - name: Build production Docker image (immutable SHA tag, no push)
+        working-directory: .
+        run: |
+          IMAGE_TAG="sha-${GITHUB_SHA::12}"
+          docker build --target production -t "scalar-voice-engine:${IMAGE_TAG}" .
+          docker run --rm "scalar-voice-engine:${IMAGE_TAG}" sh -c "
+            test ! -f /app/.env &&
+            test ! -d /app/tests &&
+            test ! -d /app/evaluation &&
+            ! pip show pytest ruff >/dev/null 2>&1
+          "
+
+      - name: Production container smoke verification (fake/mock checks only, zero live API calls)
+        working-directory: .
+        run: |
+          IMAGE_TAG="sha-${GITHUB_SHA::12}"
+          TMP_ENV="$(mktemp)"
+          cat <<'EOF' > "${TMP_ENV}"
+          APP_ENV=production
+          AUTH_ENABLED=true
+          VOICE_ENGINE_API_KEYS=ci-smoke-key
+          SARVAM_API_KEY=ci-placeholder-non-live
+          AUTH_REQUIRE_FOR_HEALTH=false
+          EOF
+          docker run -d --name ci-ve-prod \
+            --env-file "${TMP_ENV}" \
+            --read-only \
+            --tmpfs /tmp:rw,noexec,nosuid,nodev,size=64m \
+            --security-opt no-new-privileges:true \
+            "scalar-voice-engine:${IMAGE_TAG}"
+          trap 'docker rm -f ci-ve-prod >/dev/null 2>&1 || true; rm -f "${TMP_ENV}"' EXIT
+          for i in $(seq 1 15); do
+            if docker exec ci-ve-prod python -m voice_engine.healthcheck; then break; fi
+            sleep 1
+          done
+          docker exec ci-ve-prod python -c "import urllib.request, urllib.error; \
+            assert urllib.request.urlopen('http://127.0.0.1:8000/health').status == 200; \
+            assert urllib.request.urlopen('http://127.0.0.1:8000/ready').status == 200; \
+            req = urllib.request.Request('http://127.0.0.1:8000/metrics', headers={'X-API-Key': 'ci-smoke-key'}); \
+            assert urllib.request.urlopen(req).status == 200"

@@ -1,0 +1,61 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "scalar-voice-engine"
+version = "0.1.0"
+description = "Reusable, provider-independent Voice Engine service for the Scalar platform."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi==0.115.6",
+    "uvicorn[standard]==0.32.1",
+    "pydantic==2.10.3",
+    "pydantic-settings==2.6.1",
+    "httpx==0.28.1",
+    "google-genai>=1.0.0,<2.0.0",
+    "mutagen==1.47.0",
+    "python-multipart==0.0.20",
+    "numpy>=1.26,<3",
+    "openpyxl>=3.1,<4",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest==8.3.4",
+    "pytest-asyncio==0.24.0",
+    "ruff==0.8.4",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["voice_engine*", "evaluation*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+asyncio_default_fixture_loop_scope = "function"
+addopts = "-q"
+markers = [
+    "unit: Pure unit tests with no network or container side effects",
+    "integration: Application workflow tests with deterministic fake providers",
+    "contract: Public HTTP REST API schema and error contract checks",
+    "architecture: AST and import-graph boundary checks",
+    "security_reliability: Security hardening, limits, timeout, and fault-injection tests",
+    "performance: Single-container latency, RTF, memory, CPU, and concurrency benchmarks",
+    "evaluation: STT evaluation manifest, WER/CER metrics, runner, and reporting tests",
+    "live_provider: Opt-in paid live STT provider tests requiring explicit enablement",
+]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+src = ["voice_engine", "evaluation", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"

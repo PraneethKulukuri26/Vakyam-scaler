@@ -1,0 +1,109 @@
+{
+  "summary": {
+    "passed": 5,
+    "total": 5,
+    "by_group": {
+      "corrections": "4/4",
+      "customers": "1/1"
+    }
+  },
+  "cases": [
+    {
+      "id": "te_inline_self_correction",
+      "group": "corrections",
+      "lang": "te",
+      "said": "మహేష్ నూట యాభై... కాదు కాదు నూట ఎనభై అప్పు",
+      "ok": true,
+      "problems": [],
+      "latency_ms": 2235,
+      "status": "applied",
+      "summary": "మహేష్ ఖాతాలో 180 రూపాయలు అప్పుగా రాశాను.",
+      "rejected": [],
+      "changes": [
+        {
+          "type": "entry_added",
+          "customer_name": "మహేష్",
+          "kind": "credit",
+          "amount_paise": 18000,
+          "occurred_at": "2026-11-29T11:48:51.900228+00:00"
+        }
+      ]
+    },
+    {
+      "id": "te_same_name_twins",
+      "group": "customers",
+      "lang": "te",
+      "said": "రమేష్ వంద అప్పు",
+      "ok": true,
+      "problems": [],
+      "latency_ms": 2115,
+      "status": "awaiting",
+      "summary": "రమేష్ ఖాతాలో 100 రూపాయలు అప్పుగా రాశాను, కానీ ఏ రమేష్ అనేది స్పష్టం చేయాలి.",
+      "rejected": [],
+      "changes": []
+    },
+    {
+      "id": "hi_correct_previous",
+      "group": "corrections",
+      "lang": "hi",
+      "said": "रवि का पाँच सौ नहीं था, चार सौ था, ठीक कर दो",
+      "ok": true,
+      "problems": [],
+      "latency_ms": 1520,
+      "status": "applied",
+      "summary": "रवि की एंट्री को 500 से बदलकर 400 कर दिया गया है।",
+      "rejected": [],
+      "changes": [
+        {
+          "type": "entry_corrected",
+          "customer_name": "रवि",
+          "kind": "credit",
+          "amount_paise": 40000,
+          "occurred_at": null
+        }
+      ]
+    },
+    {
+      "id": "en_cancel_last",
+      "group": "corrections",
+      "lang": "en",
+      "said": "Cancel Priya's last entry, she did not take anything",
+      "ok": true,
+      "problems": [],
+      "latency_ms": 1297,
+      "status": "applied",
+      "summary": "Removed Priya's last credit entry as requested.",
+      "rejected": [],
+      "changes": [
+        {
+          "type": "entry_removed",
+          "customer_name": "Priya",
+          "kind": "credit",
+          "amount_paise": 45000,
+          "occurred_at": null
+        }
+      ]
+    },
+    {
+      "id": "te_payment_then_correction_same_breath",
+      "group": "corrections",
+      "lang": "te",
+      "said": "నరేష్ మూడొందలు కట్టాడు, లేదు లేదు నాలుగొందలు కట్టాడు",
+      "ok": true,
+      "problems": [],
+      "latency_ms": 17700,
+      "status": "applied",
+      "summary": "నరేష్ 400 రూపాయలు చెల్లించాడు.",
+      "rejected": [],
+      "changes": [
+        {
+          "type": "entry_added",
+          "customer_name": "నరేష్",
+          "kind": "payment",
+          "amount_paise": 40000,
+          "occurred_at": "2026-11-29T11:49:26.750536+00:00"
+        }
+      ]
+    }
+  ]
+}

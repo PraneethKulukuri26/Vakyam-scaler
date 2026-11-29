@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Vakyam demo film v2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Mukta:wght@500;600;700;800&family=Noto+Sans+Telugu:wght@500;600;700&family=Noto+Sans+Devanagari:wght@500;600;700&family=Kalam:wght@400;700&family=JetBrains+Mono:wght@500&display=block" rel="stylesheet" />
+<style>
+  :root {
+    --brand: #7d2822; --brand-d: #521a17; --brand-50: #faf0ef; --brand-100: #f3dcd9;
+    --haldi: #f3da97; --haldi-d: #c98c14; --earth-50: #faf6ee; --earth-100: #f3ecdf; --earth-200: #e7ddca;
+    --earth-500: #7b6b58; --earth-800: #352c23; --earth-900: #2a2119; --leaf: #1f7a4d; --sindoor: #bb3616;
+    --wa: #25d366;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--earth-50); }
+  body { font-family: "Inter", "Noto Sans Telugu", "Noto Sans Devanagari", sans-serif; color: var(--earth-900); }
+  #stage { position: absolute; inset: 0; overflow: hidden; }
+  .abs { position: absolute; }
+  .layer { position: absolute; inset: 0; will-change: opacity, transform; }
+  .indic { font-family: "Noto Sans Telugu", "Noto Sans Devanagari", "Mukta", sans-serif; }
+
+  /* Background: warm paper + zig-zag border like the app header */
+  #bg { background: radial-gradient(1200px 800px at 70% 40%, #fffaf1 0%, var(--earth-50) 55%, #f1e7d6 100%); }
+  #bg::before, #bg::after { content: ""; position: absolute; left: 0; right: 0; height: 14px;
+    background: linear-gradient(135deg, transparent 50%, rgba(201,140,20,.28) 50%) 0 0/22px 14px,
+                linear-gradient(225deg, transparent 50%, rgba(201,140,20,.28) 50%) 0 0/22px 14px; }
+  #bg::before { top: 0; } #bg::after { bottom: 0; transform: scaleY(-1); }
+
+  /* Photo scenes */
+  .photo { position: absolute; inset: -40px; background-size: cover; background-position: center; filter: saturate(1.05) contrast(1.02); }
+  .shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(26,16,12,.86) 0%, rgba(26,16,12,.55) 45%, rgba(26,16,12,.15) 100%); }
+  .vignette { position: absolute; inset: 0; box-shadow: inset 0 0 260px rgba(0,0,0,.55); }
+
+  .kicker { font: 700 22px/1 "Inter"; letter-spacing: .22em; text-transform: uppercase; color: var(--haldi); }
+  .headline { font: 800 76px/1.08 "Mukta", "Inter"; letter-spacing: -.01em; }
+  .sub { font: 500 34px/1.35 "Inter"; }
+  .word { display: inline-block; opacity: 0; transform: translateY(18px); }
+
+  /* Notebook */
+  #notebook { width: 620px; height: 760px; left: 1130px; top: 160px; background: #fdfaf2; border-radius: 10px 18px 18px 10px;
+    box-shadow: 0 30px 80px rgba(0,0,0,.45), inset 34px 0 0 #f0e2c8; transform-origin: 50% 60%;
+    background-image: repeating-linear-gradient(transparent 0 62px, #c9d8e8 62px 64px); background-position: 0 40px; }
+  #notebook::before { content: ""; position: absolute; left: 70px; top: 0; bottom: 0; width: 2px; background: #e8a3a3; }
+  .nb-line { position: absolute; left: 96px; font: 700 40px/1 "Kalam"; color: #2c3e70; white-space: nowrap; }
+  .strike { position: absolute; height: 5px; background: #b83a2e; border-radius: 3px; transform-origin: left center; }
+  .tear { position: absolute; right: -2px; top: 0; bottom: 0; width: 26px;
+    background: radial-gradient(circle at 100% 50%, transparent 10px, #fdfaf2 11px) 0 0/26px 30px; }
+
+  /* Problem cards */
+  .pcard { position: absolute; width: 500px; height: 560px; top: 300px; border-radius: 34px; background: #fff;
+    box-shadow: 0 24px 60px rgba(53,44,35,.16); overflow: hidden; border: 1px solid var(--earth-200); }
+  .pcard .lbl { position: absolute; left: 0; right: 0; bottom: 0; padding: 26px 30px; font: 700 32px/1.2 "Inter"; background: #fff; }
+  .field { margin: 0 34px 18px; height: 64px; border: 2px solid #d5d9e0; border-radius: 12px; font: 500 22px/60px Inter; color: #9aa2ae; padding-left: 18px; }
+  .kbd { position: absolute; left: 0; right: 0; top: 270px; height: 190px; background: #e9ecf1; padding: 12px; display: grid; grid-template-columns: repeat(10, 1fr); gap: 6px; }
+  .kbd span { background: #fff; border-radius: 6px; font: 600 16px/34px Inter; text-align: center; color: #3b4250; box-shadow: 0 1px 0 #b7bcc6; }
+  .script { position: absolute; font-weight: 700; color: var(--brand); white-space: nowrap; }
+
+  /* Logo */
+  .logo { width: 150px; height: 150px; border-radius: 40px; background: var(--brand); position: absolute; box-shadow: 0 20px 50px rgba(125,40,34,.35); }
+  .logo i { position: absolute; width: 12px; border-radius: 6px; background: #fff; bottom: 50%; transform: translateY(50%); }
+  .logo svg { position: absolute; }
+  .wordmark { font: 800 128px/1 "Mukta"; color: var(--brand-d); letter-spacing: -.02em; }
+
+  /* Phone */
+  .phone { position: absolute; width: 437px; height: 944px; border-radius: 64px; background: #17110e; padding: 20px;
+    box-shadow: 0 40px 90px rgba(42,33,25,.35), 0 0 0 2px #3a2c24 inset; transform-origin: 50% 50%; }
+  .phone .scr { position: relative; width: 397px; height: 904px; border-radius: 46px; overflow: hidden; background: var(--earth-50); }
+  .phone img { width: 397px; height: 860px; display: block; }
+  .phone .notch { height: 44px; padding: 0 30px; display: flex; align-items: center; justify-content: space-between; font: 700 17px/1 Inter; color: #2a2119; background: #fff; }
+  .phone .notch::after { content: "▂▄▆ ᯤ ▮"; font-size: 13px; letter-spacing: 2px; }
+  .phone .cap { position: absolute; left: 0; right: 0; top: -58px; text-align: center; font: 700 26px/1.2 Inter; color: var(--earth-800); }
+  .phone .cap small { display: block; font: 500 20px/1.3 Inter; color: var(--earth-500); }
+
+  /* Side copy */
+  .side { position: absolute; width: 640px; }
+  .side h2 { font: 800 66px/1.08 "Mukta", Inter; color: var(--earth-900); letter-spacing: -.01em; }
+  .side h2 em { font-style: normal; color: var(--brand); }
+  .side p { font: 500 30px/1.45 Inter; color: var(--earth-500); margin-top: 22px; }
+  .step { display: flex; align-items: center; gap: 22px; margin-top: 26px; font: 600 32px/1.25 Inter; color: var(--earth-800); }
+  .step b { flex: none; width: 58px; height: 58px; border-radius: 50%; background: var(--brand-50); color: var(--brand); font: 800 28px/58px Inter; text-align: center; border: 2px solid var(--brand-100); }
+  .step.on b { background: var(--brand); color: #fff; border-color: var(--brand); }
+
+  .badge { position: absolute; display: inline-flex; align-items: center; gap: 12px; padding: 12px 22px; border-radius: 99px; background: #fff;
+    border: 1px solid var(--earth-200); font: 700 22px/1 Inter; color: var(--earth-800); box-shadow: 0 8px 24px rgba(53,44,35,.1); white-space: nowrap; }
+  .badge .dot { width: 14px; height: 14px; border-radius: 50%; background: #d63b2a; }
+
+  .callout { position: absolute; padding: 20px 26px; border-radius: 22px; background: #fff; border: 1px solid var(--earth-200);
+    box-shadow: 0 16px 40px rgba(53,44,35,.14); font: 700 30px/1.25 Inter; max-width: 440px; }
+  .callout small { display: block; font: 500 22px/1.35 Inter; color: var(--earth-500); margin-top: 4px; }
+  .pos { color: var(--sindoor); } .neg { color: var(--leaf); }
+
+  /* Subtitles */
+  #subs { position: absolute; left: 0; right: 0; bottom: 46px; text-align: center; pointer-events: none; }
+  #subs span { display: inline-block; max-width: 1500px; padding: 12px 26px; border-radius: 14px; background: rgba(42,33,25,.78);
+    color: #fff; font: 500 30px/1.35 Inter; }
+  #speech { position: absolute; left: 0; right: 0; bottom: 120px; text-align: center; }
+  #speech .bubble { display: inline-block; padding: 20px 34px; border-radius: 26px; background: #fff; border: 2px solid var(--brand-100);
+    box-shadow: 0 18px 44px rgba(53,44,35,.18); max-width: 1500px; }
+  #speech .te { font: 700 38px/1.4 "Noto Sans Telugu", "Noto Sans Devanagari"; color: var(--brand-d); }
+  #speech .en { font: 500 26px/1.35 Inter; color: var(--earth-500); margin-top: 6px; }
+  #speech .who { font: 700 18px/1 Inter; letter-spacing: .16em; text-transform: uppercase; color: var(--haldi-d); margin-bottom: 10px; }
+
+  .wa-bubble { position: absolute; width: 470px; padding: 20px 24px 16px; border-radius: 22px 22px 6px 22px; background: #dcf8c6;
+    box-shadow: 0 16px 40px rgba(0,0,0,.18); font: 500 24px/1.4 Inter; color: #1d2b1f; }
+  .wa-bubble b { color: #075e54; }
+  .wa-bubble .meta { text-align: right; font: 500 16px Inter; color: #6b8a6e; margin-top: 6px; }
+
+  .ring { position: absolute; border: 5px solid var(--haldi-d); border-radius: 22px; box-shadow: 0 0 0 9999px rgba(42,33,25,.0); }
+  .crop { position: absolute; overflow: hidden; border-radius: 30px; box-shadow: 0 30px 80px rgba(53,44,35,.25); background: #fff; }
+  .crop img { position: absolute; }
+  .tag { position: absolute; font: 700 30px/1.25 Inter; color: var(--earth-900); white-space: nowrap; }
+  .tag::before { content: ""; position: absolute; left: -46px; top: 14px; width: 30px; height: 4px; background: var(--brand); border-radius: 2px; }
+
+  /* Architecture */
+  .node { position: absolute; border-radius: 28px; background: #fff; border: 2px solid var(--earth-200); box-shadow: 0 16px 40px rgba(53,44,35,.12);
+    padding: 26px 30px; font: 700 30px/1.25 Inter; text-align: center; }
+  .node small { display: block; font: 500 22px/1.35 Inter; color: var(--earth-500); margin-top: 6px; }
+  .node.core { background: var(--brand); color: #fff; border-color: var(--brand); }
+  .node.core small { color: var(--brand-100); }
+  .alt { position: absolute; font: 600 22px/1 Inter; color: var(--earth-500); padding: 10px 18px; border: 2px dashed var(--earth-200); border-radius: 99px; background: rgba(255,255,255,.6); white-space: nowrap; }
+  svg.wires { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: visible; }
+
+  .chip { position: absolute; padding: 10px 20px; border-radius: 99px; background: var(--earth-800); color: #fff; font: 700 22px/1 Inter; white-space: nowrap; }
+</style>
+<style>
+  .bigq { font: 800 92px/1.1 "Mukta", Inter; color: var(--earth-900); text-align: center; position: absolute; left: 0; right: 0; }
+  .bigq em { font-style: normal; color: var(--brand); }
+  #paper { position: absolute; width: 520px; height: 520px; border-radius: 18px; overflow: hidden; box-shadow: 0 30px 70px rgba(0,0,0,.35);
+    background: url(img/paper-form.jpg) center/cover; transform-origin: 50% 50%; }
+  .fmt { position: absolute; padding: 14px 22px; border-radius: 16px; background: #fff; border: 2px solid var(--earth-200);
+    font: 700 24px/1.2 Inter; color: var(--earth-800); box-shadow: 0 12px 30px rgba(53,44,35,.12); white-space: nowrap; }
+  .fmt small { display: block; font: 500 18px/1.3 Inter; color: var(--earth-500); }
+  .link { font: 600 30px/1.3 "JetBrains Mono", monospace; color: var(--earth-800); }
+  .link b { color: var(--brand); font-weight: 600; }
+  .closeL { position: absolute; left: 0; right: 0; text-align: center; font: 800 64px/1.1 Mukta; color: var(--earth-900); }
+  .node.cap { width: 330px; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="bg" class="layer"></div>
+
+  <!-- S1 problem -->
+  <div id="s1" class="layer">
+    <div id="s1photo" class="photo" style="background-image:url(img/indian-shopkeeper-real.jpg)"></div>
+    <div class="shade"></div><div class="vignette"></div>
+    <div class="abs kicker" id="s1kick" style="left:140px; top:300px">Every day</div>
+    <div class="abs headline" id="s1head" style="left:140px; top:350px; width:900px; color:#fff; transform-origin:0 0"></div>
+    <div id="notebook" class="abs">
+      <div class="tear"></div>
+      <div class="nb-line" style="top:76px">Ramu – 150</div>
+      <div class="nb-line" style="top:140px">Lakshmi – 500 ?</div>
+      <div class="nb-line" style="top:204px">Suresh oil – 240</div>
+      <div class="nb-line" style="top:268px">Ramu sugar – ??</div>
+      <div class="nb-line" style="top:332px">Kavya paid 200?</div>
+      <div class="nb-line" style="top:396px">Ramesh – 1kg ...</div>
+      <div class="strike" id="st1" style="left:90px; top:166px; width:380px"></div>
+      <div class="strike" id="st2" style="left:90px; top:294px; width:400px"></div>
+      <div class="strike" id="st3" style="left:90px; top:358px; width:360px"></div>
+    </div>
+    <div class="abs" id="s1qs" style="left:140px; top:640px; width:900px">
+      <div class="sub q" style="color:#f3ecdf; font-weight:700; font-size:40px">Who bought what?</div>
+      <div class="sub q" style="color:#f3ecdf; font-weight:700; font-size:40px; margin-top:10px">Who paid?</div>
+      <div class="sub q" style="color:var(--haldi); font-weight:700; font-size:40px; margin-top:10px">Who still owes money?</div>
+    </div>
+  </div>
+
+  <!-- S2 pain -->
+  <div id="s2" class="layer">
+    <div class="abs kicker" style="left:140px; top:120px; color:var(--haldi-d)">The pain point</div>
+    <div class="abs headline" id="s2head" style="left:140px; top:160px; color:var(--earth-900); font-size:64px">Record-keeping apps aren't built for them</div>
+    <div class="pcard" id="pc1" style="left:140px">
+      <div style="padding:34px 34px 20px; font:700 26px Inter; color:#3b4250">New entry</div>
+      <div class="field">Customer name</div>
+      <div class="field">Amount (INR)</div>
+      <div class="kbd" id="kbd"></div>
+      <div class="lbl">Typing &amp; forms</div>
+    </div>
+    <div class="pcard" id="pc3" style="left:710px; background:var(--brand-50)">
+      <div class="script" style="left:60px; top:60px; font:800 64px Inter; color:var(--earth-800)">Enter amount</div>
+      <div class="script" style="left:60px; top:150px; font:800 52px Inter; color:var(--earth-500)">Select customer</div>
+      <div class="script" style="left:60px; top:230px; font:800 46px Inter; color:var(--earth-500); opacity:.7">Submit transaction</div>
+      <div class="script indic" style="left:60px; top:330px; font-size:50px">हिंदी? తెలుగు?</div>
+      <div class="lbl" style="background:var(--brand-50)">Only in English</div>
+    </div>
+    <div class="pcard" id="pc2" style="left:1280px">
+      <div style="position:absolute; inset:0 0 86px; background:url(img/indian-kirana-real.jpg) center/cover"></div>
+      <div class="lbl">Hands always busy</div>
+    </div>
+  </div>
+
+  <!-- S3 intro -->
+  <div id="s3" class="layer">
+    <div class="bigq" id="s3q" style="top:430px">What if you could <em>simply speak?</em></div>
+    <div id="logoWrap" class="abs" style="left:0; top:0">
+      <div class="logo" id="logo" style="left:0; top:0">
+        <i id="lb1" style="left:34px; height:44px"></i><i id="lb2" style="left:56px; height:84px"></i><i id="lb3" style="left:78px; height:60px"></i>
+        <svg width="150" height="150" viewBox="0 0 64 64" style="left:0; top:0"><path d="M44 20L49 44L54 20" stroke="#F3DA97" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+      </div>
+    </div>
+    <div class="abs wordmark" id="wordmark" style="left:0; top:0">Vakyam</div>
+    <div class="abs sub" id="tagline" style="left:0; top:0; width:1200px; text-align:center; color:var(--earth-500)">Just say it. <b style="color:var(--brand)">Vakyam writes it down.</b></div>
+  </div>
+
+  <!-- Demo layer -->
+  <div id="demo" class="layer">
+    <div class="side" id="side4" style="left:150px; top:250px">
+      <div class="kicker" style="color:var(--haldi-d)">Credit book · udhaar khata</div>
+      <h2 style="margin-top:18px">Just say it.<br><em>It writes it down.</em></h2>
+      <div class="step" id="step1"><b>1</b>Tap Speak</div>
+      <div class="step" id="step2"><b>2</b>Talk naturally: Hindi + English</div>
+      <div class="step" id="step3"><b>3</b>Entries &amp; balances update</div>
+    </div>
+    <div class="side" id="side5" style="left:150px; top:270px">
+      <div class="kicker" style="color:var(--haldi-d)">Asks instead of guessing</div>
+      <h2 style="margin-top:18px">Something missing?<br><em>It asks.</em></h2>
+      <p>A financial record should never depend on an AI-generated assumption.</p>
+    </div>
+    <div class="side" id="side6" style="left:150px; top:46px; width:1620px; text-align:center">
+      <div class="kicker" style="color:var(--haldi-d)">Share on WhatsApp</div>
+      <h2 style="margin-top:14px; font-size:58px">Customers see their own statement. <em>No app to install.</em></h2>
+    </div>
+    <div class="side" id="side7" style="left:150px; top:60px; width:1620px; text-align:center">
+      <div class="kicker" style="color:var(--haldi-d)">Beyond credit books</div>
+      <h2 style="margin-top:14px; font-size:58px">Everyday speech → <em>structured information</em></h2>
+    </div>
+    <div class="side" id="side8" style="left:150px; top:200px">
+      <div class="kicker" style="color:var(--haldi-d)">Instant survey forms</div>
+      <h2 style="margin-top:18px">Any survey.<br><em>Ready in minutes.</em></h2>
+      <div class="step" id="f1"><b>1</b>Describe it: the form is built</div>
+      <div class="step" id="f2"><b>2</b>Photo of a paper form → voice form</div>
+      <div class="step" id="f3"><b>3</b>Import ODK / KoboToolbox forms</div>
+      <div class="step" id="f4"><b>4</b>Fill by voice, with smart follow-ups</div>
+    </div>
+
+    <div class="badge" id="liveBadge"><span class="dot"></span>Real app · real time · uncut</div>
+    <div class="badge" id="timer" style="font-variant-numeric: tabular-nums">⏱ 0.0 s</div>
+    <div class="chip" id="skipChip">⏩ sped up</div>
+
+    <div id="paper"></div>
+    <div class="phone" id="phA"><div class="cap" id="capA"></div><div class="scr"><div class="notch">12:46</div><img id="imgA" /></div></div>
+    <div class="phone" id="phB"><div class="cap" id="capB"></div><div class="scr"><div class="notch">12:46</div><img id="imgB" /></div></div>
+
+    <div class="callout" id="co1"><span class="pos">Ramu  +₹80</span> credit<small>चीनी 2 kg · balance ₹230</small></div>
+    <div class="callout" id="co2"><span class="neg">Lakshmi  −₹500</span> paid<small>balance settled to ₹0</small></div>
+    <div class="callout" id="co3">Customers identified<small>matched to the right accounts automatically</small></div>
+    <div class="callout" id="co4">“How much did Ramesh take?”<small>no price said → one short question</small></div>
+    <div class="callout" id="co5"><span class="pos">Ramesh  +₹60</span> credit<small>new customer added</small></div>
+    <div class="callout" id="co6">7 questions built<small>sections, repeating “per child” group, field types</small></div>
+    <div class="callout" id="co7">Read from the photo<small>10 questions · APL / BPL / AAY choices kept</small></div>
+    <div class="callout" id="co8">“You said 4 members but described 2. Who is missing?”<small>answers that don't add up get a follow-up</small></div>
+    <div class="fmt" id="fmt1">📷 Photo / PDF<small>paper forms</small></div>
+    <div class="fmt" id="fmt2">📄 XLSForm<small>ODK · KoboToolbox · SurveyCTO</small></div>
+    <div class="ring" id="waRing"></div>
+    <div class="wa-bubble" id="waBubble"><b>Srinivas Kirana Store</b><br>Your account: ₹230 due. Tap to see every entry 👉 vakyam/k/…<div class="meta">12:46 ✓✓</div></div>
+  </div>
+
+  <!-- S9 architecture -->
+  <div id="s9" class="layer">
+    <div class="abs kicker" style="left:0; right:0; top:100px; text-align:center; color:var(--haldi-d)">Under the hood</div>
+    <div class="abs headline" style="left:0; right:0; top:140px; text-align:center; font-size:58px">Provider-independent by design</div>
+    <svg class="wires" id="wires"></svg>
+    <div class="node" id="nVoice" style="left:110px; top:350px; width:290px">🎙 Voice<small>Indian languages, mixed</small></div>
+    <div class="node core" id="nCore" style="left:640px; top:330px; width:640px; padding:36px 30px">Vakyam Voice Engine<small>audio pipeline · retries · canonical API</small></div>
+    <div class="node cap" id="nStt" style="left:470px; top:600px">Multilingual speech recognition<small>Sarvam saaras</small></div>
+    <div class="node cap" id="nLlm" style="left:830px; top:600px">Language understanding<small>Gemini Flash Lite</small></div>
+    <div class="node cap" id="nVal" style="left:1190px; top:600px">Structured validation<small>schemas · never guesses money</small></div>
+    <div class="alt" id="aStt" style="left:505px; top:790px">⇄ replaceable adapter</div>
+    <div class="alt" id="aLlm" style="left:865px; top:790px">⇄ replaceable adapter</div>
+    <div class="node" id="nOut" style="left:1530px; top:310px; width:290px; text-align:left">Credit book<br>Lists<br>Survey forms<small>any app via API</small></div>
+  </div>
+
+  <!-- S10 close -->
+  <div id="s10" class="layer">
+    <div class="closeL" id="cl1" style="top:330px">Less typing.</div>
+    <div class="closeL" id="cl2" style="top:430px">Less confusion.</div>
+    <div class="closeL" id="cl3" style="top:530px; color:var(--brand)">More time for the work that matters.</div>
+    <div class="abs sub" id="closeLine" style="left:0; right:0; top:610px; text-align:center; font:800 60px/1 Mukta; color:var(--brand)">Just say it.</div>
+    <div class="abs" id="links" style="left:0; right:0; top:730px; text-align:center">
+      <div class="link"><b>github.com/</b>PraneethKulukuri26/Vakyam-scaler</div>
+      <div class="link" style="margin-top:14px"><b>live ·</b> vakyam-esp.duckdns.org</div>
+    </div>
+  </div>
+
+  <div id="speech"><div class="bubble"><div class="who" id="spWho"></div><div class="te" id="spTe"></div><div class="en" id="spEn"></div></div></div>
+  <div id="subs"><span id="subText"></span></div>
+</div>
+
+<script src="frames.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const prog = (t, a, b) => clamp((t - a) / (b - a));
+const easeOut = (x) => 1 - Math.pow(1 - x, 3);
+const easeInOut = (x) => (x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+const back = (x) => { const c = 1.6; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const win = (t, a, b, fin = .45, fout = .45) => Math.min(easeOut(prog(t, a, a + fin)), 1 - easeInOut(prog(t, b - fout, b)));
+const lerp = (a, b, x) => a + (b - a) * x;
+function set(el, { x, y, s = 1, o, r = 0 } = {}) {
+  if (typeof el === "string") el = $(el);
+  if (o !== undefined) { el.style.opacity = o; el.style.visibility = o <= 0.001 ? "hidden" : "visible"; }
+  if (x !== undefined) el.style.transform = `translate(${x}px, ${y}px) scale(${s}) rotate(${r}deg)`;
+}
+const slideIn = (id, t, a, x, y, until) => set(id, { x: x + 40 * (1 - easeOut(prog(t, a, a + .5))), y, o: win(t, a, until, .4, .4) });
+
+// ---------- timeline ----------
+const D = {"v01":6.153,"v02":8.879,"v03":5.62,"v04":4.879,"v05":7.042,"v06":9.91,"v07":6.893,"v08":7.398,"v09":3.957,"v10":8.18,"v11":5.853,"v12":14.603,"v13":6.722,"h01":5.81,"h02":1.65};
+const T = { s1: 0, s2: 7.0, s3: 16.3, s4: 22.6, s5: 50.6, s6: 65.4, s7: 75.0, s8: 83.2, s9: 106.6, s10: 121.6, end: 131.0 };
+// hero: hold the workspace screen while the intro line plays, then real time.
+const HERO0 = T.s4 + 3.9;                    // video time where hero src 2.2 starts moving
+const hv = (src) => HERO0 + (src - 2.2);     // hero src -> video
+const CV = (src) => src <= 8.6 ? T.s5 + (src - 4.0) : src <= 14.2 ? T.s5 + 4.6 + (src - 8.6) / 2 : T.s5 + 7.4 + (src - 14.2);
+const CLIPS = {
+  hero:     [[T.s4, 2.2, HERO0, 2.2], [HERO0, 2.2, hv(24.7), 24.7]],
+  clarify:  [[T.s5, 4.0, T.s5 + 4.6, 8.6], [T.s5 + 4.6, 8.6, T.s5 + 7.4, 14.2], [T.s5 + 7.4, 14.2, T.s5 + 14.3, 21.1]],
+  shareA:   [[T.s6, 5.4, T.s6 + 3.4, 8.8]],
+  shareB:   [[T.s6 + 4.8, 9.5, T.s6 + 9.3, 13.98]],
+  list:     [[T.s7, 8.9, T.s7 + 5.6, 14.5]],
+  form:     [[T.s7 + 0.9, 36.9, T.s7 + 6.6, 42.5]],
+  fvoice:   [[T.s8, 4.6, T.s8 + 0.6, 5.2], [T.s8 + 0.6, 5.2, T.s8 + 3.6, 17.3], [T.s8 + 3.6, 66.9, T.s8 + 3.9, 69.0], [T.s8 + 3.9, 69.0, T.s8 + 8.5, 73.8]],
+  fphoto:   [[T.s8 + 9.4, 3.95, T.s8 + 11.6, 41.8], [T.s8 + 11.6, 43.0, T.s8 + 16.5, 48.7]],
+  form2:    [[T.s8 + 16.8, 37.4, T.s8 + 23.2, 42.5]],
+};
+const TAKE = { hero: "hero", clarify: "clarify", shareA: "share", shareB: "share", list: "list", form: "form", fvoice: "formvoice", fphoto: "formphoto", form2: "form" };
+function srcTime(clip, t) {
+  const segs = CLIPS[clip];
+  if (t <= segs[0][0]) return segs[0][1];
+  for (let i = 0; i < segs.length; i++) {
+    const [v0, s0, v1, s1] = segs[i];
+    if (t <= v1) return lerp(s0, s1, (t - v0) / (v1 - v0));
+    if (i + 1 < segs.length && t < segs[i + 1][0]) return s1;
+  }
+  return segs.at(-1)[3];
+}
+function frameFile(take, st) {
+  const f = FRAMES[take]; let lo = 0, hi = f.length - 1;
+  while (lo < hi) { const m = (lo + hi + 1) >> 1; if (f[m][0] <= st) lo = m; else hi = m - 1; }
+  return `../capture/${take}/${f[lo][1]}`;
+}
+const pending = [];
+function setImg(img, src) { if (img.dataset.src === src) return; img.dataset.src = src; img.src = src; pending.push(img.decode().catch(() => {})); }
+
+const NARR = { v01: 0.4, v02: T.s2 + .2, v03: T.s3 + .2, v04: T.s4 + .3, v05: hv(18.75) + .2, v06: T.s5 + 4.5, v07: T.s6 + .5,
+  v08: T.s7 + .3, v09: T.s8 + .3, v10: T.s8 + 8.4, v11: T.s8 + 17.0, v12: T.s9 + .3, v13: T.s10 + .3 };
+const SPEECH = {
+  h01: { at: hv(4.79) + 0.6, who: "Shopkeeper · Hindi + English", te: "रामू, दो किलो चीनी, अस्सी रुपये उधार। और लक्ष्मी ने पाँच सौ pay कर दिए।", en: "“Ramu: 2 kg sugar, ₹80 on credit. And Lakshmi paid ₹500.”" },
+  h02: { at: CV(4.34) + 0.6, who: "Shopkeeper", te: "रमेश एक किलो चीनी ले गया।", en: "“Ramesh took 1 kg sugar.”  (no price said)" },
+};
+const SUBS = {
+  v01: "Every day, small shopkeepers manage dozens of transactions. Who bought what? Who paid? Who still owes money?",
+  v02: "Traditional apps expect typing, forms, and English. But when your hands are busy, even a simple entry becomes difficult.",
+  v03: "What if you could simply speak? Meet Vakyam. Just say it. Vakyam writes it down.",
+  v04: "Speak naturally in your language, even mixing languages in the same sentence.",
+  v05: "Vakyam understands the transaction, identifies the customer, records the credit or payment, and updates the balance.",
+  v06: "And when information is missing, Vakyam does not guess. It asks. Because a financial record should never depend on an AI-generated assumption.",
+  v07: "Customers can access their own account statements through a simple WhatsApp link. No separate app installation required.",
+  v08: "The same voice engine can power shopping lists and household surveys, turning everyday speech into structured information.",
+  v09: "Need a survey? Just describe it, and Vakyam builds the form instantly.",
+  v10: "Have a paper form? Take a photo. Vakyam turns it into a voice form. ODK and Kobo Toolbox forms import too.",
+  v11: "Field workers fill it by speaking, and Vakyam asks follow-up questions when the answers don't add up.",
+  v12: "Under the hood: multilingual speech recognition, language understanding, structured validation, and a provider-independent architecture with replaceable adapters.",
+  v13: "Less typing. Less confusion. More time for the work that matters. Vakyam. Just say it.",
+};
+window.TIMELINE = { T, NARR, SPEECH, D };
+
+// ---------- static setup ----------
+"QWERTYUIOPASDFGHJKL;ZXCVBNM,./".split("").forEach((c) => { const s = document.createElement("span"); s.textContent = c; $("kbd").appendChild(s); });
+function words(el, text) { el.innerHTML = text.split(" ").map((w) => `<span class="word">${w}</span>`).join(" "); return [...el.querySelectorAll(".word")]; }
+const W1 = words($("s1head"), "small shopkeepers manage dozens of transactions.");
+function revealWords(ws, t, a, b) { ws.forEach((w, i) => { const p = easeOut(prog(t, a + (b - a) * i / ws.length, a + (b - a) * i / ws.length + .35)); w.style.opacity = p; w.style.transform = `translateY(${18 * (1 - p)}px)`; }); }
+const PH_W = 437, PH_H = 944;
+function phone(id, img, clip, t, { cx, cy, s = 1, o = 1 }) {
+  set(id, { x: cx - PH_W / 2, y: cy - PH_H / 2, s, o });
+  if (o > 0.001 && clip) setImg($(img), frameFile(TAKE[clip], srcTime(clip, t)));
+}
+const logoBars = (t) => ["lb1", "lb2", "lb3"].forEach((id, i) => { $(id).style.transform = `translateY(50%) scaleY(${.65 + .35 * Math.abs(Math.sin(t * 5 + i * 1.3))})`; });
+
+window.renderFrame = async function (t) {
+  pending.length = 0;
+
+  // S1 -------------------------------------------------------
+  const o1 = win(t, -1, T.s2 + .3, .01, .6);
+  set("s1", { o: o1 });
+  if (o1 > 0) {
+    const kb = prog(t, 0, T.s2);
+    $("s1photo").style.transform = `scale(${1.04 + .1 * kb}) translate(${-30 * kb}px, ${-10 * kb}px)`;
+    set("s1kick", { x: 0, y: 0, o: easeOut(prog(t, .2, .9)) });
+    revealWords(W1, t, .8, 3.4);
+    set("s1head", { x: 0, y: 0, o: 1 });
+    const nb = easeOut(prog(t, 3.4, 4.2));
+    set("notebook", { x: 260 * (1 - nb), y: 40 * (1 - nb), r: lerp(14, -4, nb) + 1.2 * Math.sin(t * 1.3), o: nb });
+    [["st1", 4.6], ["st2", 5.2], ["st3", 5.8]].forEach(([id, a]) => { $(id).style.transform = `scaleX(${easeOut(prog(t, a, a + .35))})`; });
+    document.querySelectorAll("#s1qs .q").forEach((el, i) => { const a = [3.9, 4.8, 5.5][i]; const p = easeOut(prog(t, a, a + .4)); el.style.opacity = p; el.style.transform = `translateY(${16 * (1 - p)}px)`; });
+  }
+
+  // S2 -------------------------------------------------------
+  const o2 = win(t, T.s2, T.s3 + .2, .5, .5);
+  set("s2", { o: o2 });
+  if (o2 > 0) {
+    const beats = { pc1: T.s2 + .4, pc3: T.s2 + 2.7, pc2: T.s2 + 4.6 };
+    Object.entries(beats).forEach(([id, a]) => { const p = back(prog(t, a, a + .55)); set(id, { x: 0, y: 80 * (1 - p), s: .92 + .08 * clamp(p, 0, 1.05), o: clamp(prog(t, a, a + .3)) }); });
+    const h = easeOut(prog(t, T.s2, T.s2 + .6)); set("s2head", { x: 0, y: 20 * (1 - h), o: h });
+  }
+
+  // S3 -------------------------------------------------------
+  const o3 = win(t, T.s3, T.s4 + .05, .4, .55);
+  set("s3", { o: o3 });
+  if (o3 > 0 && t < T.s10) {
+    const q = win(t, T.s3 + .1, T.s3 + 2.6, .4, .4);
+    set("s3q", { x: 0, y: 20 * (1 - easeOut(prog(t, T.s3 + .1, T.s3 + .6))), o: q });
+    const L = T.s3 + 2.5;
+    const pl = back(prog(t, L, L + .7));
+    set("logoWrap", { x: 645, y: 330, s: clamp(pl, 0, 1.2), o: clamp(pl) });
+    logoBars(t);
+    const wm = easeOut(prog(t, L + .35, L + 1.0)); set("wordmark", { x: 830, y: 340 + 30 * (1 - wm), o: wm });
+    const tg = easeOut(prog(t, L + 1.2, L + 1.8)); set("tagline", { x: 360, y: 560 + 20 * (1 - tg), o: tg });
+  }
+
+  // Demo layer ----------------------------------------------
+  const oD = win(t, T.s4 - .05, T.s9 + .3, .5, .5);
+  set("demo", { o: oD });
+  ["side4","side5","side6","side7","side8","liveBadge","timer","skipChip","co1","co2","co3","co4","co5","co6","co7","co8","fmt1","fmt2","waRing","waBubble","phB","paper"].forEach((id) => set(id, { o: 0 }));
+  $("capA").innerHTML = ""; $("capB").innerHTML = "";
+  if (oD > 0) {
+    if (t < T.s5) {
+      const enter = easeOut(prog(t, T.s4 - .05, T.s4 + .75));
+      phone("phA", "imgA", "hero", t, { cx: 1180, cy: 560 + 120 * (1 - enter), o: enter });
+      set("side4", { x: -30 * (1 - enter), y: 0, o: enter * win(t, T.s4, T.s5, .5, .4) });
+      const st = srcTime("hero", t);
+      $("step1").classList.toggle("on", st >= 3.1); $("step2").classList.toggle("on", st >= 4.8); $("step3").classList.toggle("on", st >= 18.7);
+      set("liveBadge", { x: 962, y: 70, o: win(t, HERO0, T.s5, .4, .4) });
+      const tv0 = hv(12.85), tv1 = hv(18.75);
+      set("timer", { x: 1505, y: 300, o: win(t, tv0 - .1, tv1 + 1.2, .25, .4) });
+      $("timer").textContent = `⏱ ${clamp(t - tv0, 0, tv1 - tv0).toFixed(1)} s`;
+      const c0 = tv1 + .4;
+      slideIn("co1", t, c0, 1440, 380, T.s5); slideIn("co2", t, c0 + .5, 1440, 500, T.s5); slideIn("co3", t, c0 + 1.3, 1440, 620, T.s5);
+    } else if (t < T.s6) {
+      phone("phA", "imgA", "clarify", t, { cx: 1180, cy: 560 });
+      set("side5", { x: 0, y: 0, o: win(t, T.s5 + .1, T.s6, .5, .4) });
+      set("skipChip", { x: 1440, y: 330, o: win(t, T.s5 + 4.6, T.s5 + 7.4, .2, .3) });
+      const q = CV(14.2) + .3; slideIn("co4", t, q, 1440, 440, CV(17.6));
+      const a = CV(17.9); slideIn("co5", t, a, 1440, 440, T.s6);
+    } else if (t < T.s7) {
+      const split = easeInOut(prog(t, T.s6 + 3.6, T.s6 + 4.6));
+      phone("phA", "imgA", "shareA", t, { cx: lerp(960, 640, split), cy: 655, s: .84 });
+      $("capA").innerHTML = "Shopkeeper<small>taps “WhatsApp text”</small>";
+      set("side6", { x: 0, y: 0, o: win(t, T.s6 + .1, T.s7, .5, .4) });
+      const pb = easeOut(prog(t, T.s6 + 4.4, T.s6 + 5.1));
+      phone("phB", "imgB", "shareB", t, { cx: 1280 + 80 * (1 - pb), cy: 655, s: .84, o: pb });
+      $("capB").innerHTML = "Customer · Ramu<small>opens the link, no app</small>";
+      const sx = (x) => 960 + (20 + x * 397 / 390 - PH_W / 2) * .84, sy = (y) => 655 + (64 + y * 397 / 390 - PH_H / 2) * .84;
+      set("waRing", { x: sx(16) - 6, y: sy(768) - 6, o: win(t, T.s6 + 2.6, T.s6 + 3.9, .2, .3) });
+      $("waRing").style.width = `${sx(190) - sx(16) + 12}px`; $("waRing").style.height = `${sy(826) - sy(768) + 12}px`;
+      const fly = easeInOut(prog(t, T.s6 + 3.8, T.s6 + 5.0));
+      set("waBubble", { x: lerp(700, 725, fly), y: lerp(760, 300, fly), s: lerp(.6, .9, fly), o: win(t, T.s6 + 3.8, T.s6 + 6.6, .3, .5) });
+    } else if (t < T.s8) {
+      const e1 = easeOut(prog(t, T.s7 - .1, T.s7 + .6)), e2 = easeOut(prog(t, T.s7 + .7, T.s7 + 1.4));
+      phone("phA", "imgA", "list", t, { cx: 660, cy: 660, s: .8, o: e1 });
+      $("capA").innerHTML = "Shopping list<small>spoken in हिंदी</small>";
+      phone("phB", "imgB", "form", t, { cx: 1260, cy: 660, s: .8, o: e2 });
+      $("capB").innerHTML = "Household survey<small>answered in తెలుగు</small>";
+      set("side7", { x: 0, y: 0, o: win(t, T.s7, T.s8, .5, .4) });
+    } else {
+      // S8 instant survey forms
+      set("side8", { x: 0, y: 0, o: win(t, T.s8 + .1, T.s9, .5, .4) });
+      $("f1").classList.toggle("on", t >= NARR.v09 + 1.2); $("f2").classList.toggle("on", t >= NARR.v10 + .6);
+      $("f3").classList.toggle("on", t >= NARR.v10 + 5.6); $("f4").classList.toggle("on", t >= NARR.v11 + .3);
+      let clip = "fvoice";
+      if (t >= T.s8 + 8.9 && t < T.s8 + 16.7) clip = "fphoto"; else if (t >= T.s8 + 16.7) clip = "form2";
+      const enter = easeOut(prog(t, T.s8 - .1, T.s8 + .6));
+      // cross-dissolve between takes using a quick dip
+      const dip = Math.min(win(t, T.s8 - 1, T.s8 + 8.9, .01, .25), 1) * (t < T.s8 + 8.9 ? 1 : 0)
+        + (t >= T.s8 + 8.9 && t < T.s8 + 16.7 ? win(t, T.s8 + 8.9, T.s8 + 16.7, .25, .25) : 0)
+        + (t >= T.s8 + 16.7 ? win(t, T.s8 + 16.7, T.s9 + 5, .25, .01) : 0);
+      phone("phA", "imgA", clip, t, { cx: 1180, cy: 560 + 100 * (1 - enter), o: enter * (.15 + .85 * dip) });
+      $("capA").innerHTML = "";
+      set("skipChip", { x: 1440, y: 330, o: Math.max(win(t, T.s8 + .6, T.s8 + 3.9, .2, .3), win(t, T.s8 + 9.4, T.s8 + 11.6, .2, .3)) });
+      slideIn("co6", t, T.s8 + 4.6, 1440, 430, T.s8 + 8.8);
+      // paper photo flies into the phone
+      const pIn = easeOut(prog(t, T.s8 + 8.5, T.s8 + 9.0)), pFly = easeInOut(prog(t, T.s8 + 9.4, T.s8 + 10.4));
+      set("paper", { x: lerp(1460, 920, pFly), y: lerp(300, 330, pFly), s: lerp(.9 + .1 * pIn, .25, pFly), r: lerp(4, 0, pFly), o: pIn * (1 - prog(t, T.s8 + 10.1, T.s8 + 10.5)) });
+      slideIn("co7", t, T.s8 + 12.0, 1440, 430, T.s8 + 16.6);
+      slideIn("fmt1", t, NARR.v10 + 5.6, 1450, 640, T.s8 + 16.6);
+      slideIn("fmt2", t, NARR.v10 + 6.0, 1450, 740, T.s8 + 16.6);
+      slideIn("co8", t, T.s8 + 17.6, 1440, 430, T.s9);
+    }
+  }
+
+  // S9 -------------------------------------------------------
+  const o9 = win(t, T.s9, T.s10 + .2, .5, .5);
+  set("s9", { o: o9 });
+  if (o9 > 0) {
+    const S = NARR.v12;
+    const nodes = [["nVoice", -.2], ["nCore", .4], ["nStt", 2.4], ["nLlm", 4.6], ["nVal", 6.4], ["nOut", 8.0], ["aStt", 10.0], ["aLlm", 10.4]];
+    nodes.forEach(([id, d]) => { const p = back(prog(t, S + d, S + d + .5)); set(id, { x: 0, y: 30 * (1 - clamp(p)), s: .9 + .1 * clamp(p, 0, 1.05), o: clamp(prog(t, S + d, S + d + .3)) }); });
+    const flow = (t * 120) % 40;
+    const wire = (x1, y1, x2, y2, d) => { const p = easeOut(prog(t, S + d, S + d + .5)); return `<line x1="${x1}" y1="${y1}" x2="${lerp(x1, x2, p)}" y2="${lerp(y1, y2, p)}" stroke="#c98c14" stroke-width="5" stroke-dasharray="14 12" stroke-dashoffset="${-flow}" stroke-linecap="round"/>`; };
+    $("wires").innerHTML = wire(400, 410, 640, 410, .2) + wire(635, 480, 635, 600, 2.2) + wire(995, 480, 995, 600, 4.4) + wire(1355, 480, 1355, 600, 6.2) + wire(1280, 410, 1530, 410, 7.8);
+  }
+
+  // S10 ------------------------------------------------------
+  const o10 = win(t, T.s10, T.end + 5, .5, .01);
+  set("s10", { o: o10 });
+  if (t >= T.s10) {
+    const S = NARR.v13;
+    [["cl1", S], ["cl2", S + .9], ["cl3", S + 1.9]].forEach(([id, a]) => set(id, { x: 0, y: 16 * (1 - easeOut(prog(t, a, a + .4))) - 60 * easeInOut(prog(t, S + 4.0, S + 4.6)), o: easeOut(prog(t, a, a + .4)) * (1 - easeInOut(prog(t, S + 4.0, S + 4.5))) }));
+    set("s3", { o: easeOut(prog(t, S + 4.3, S + 4.8)) });
+    set("s3q", { o: 0 }); set("tagline", { o: 0 });
+    const p = back(prog(t, S + 4.3, S + 5.0));
+    set("logoWrap", { x: 645, y: 250, s: clamp(p, 0, 1.2), o: clamp(p) }); logoBars(t);
+    set("wordmark", { x: 830, y: 260, o: easeOut(prog(t, S + 4.5, S + 5.1)) });
+    set("closeLine", { x: 0, y: -80, o: easeOut(prog(t, S + 5.0, S + 5.5)) });
+    set("links", { x: 0, y: -40, o: easeOut(prog(t, S + 5.6, S + 6.2)) });
+  } else { set("links", { o: 0 }); set("closeLine", { o: 0 }); }
+
+  // Speech bubble
+  let sp = null;
+  for (const [k, v] of Object.entries(SPEECH)) if (t >= v.at - .3 && t <= v.at + D[k] + 1.6) sp = [k, v];
+  if (sp) {
+    const [k, v] = sp; $("spWho").textContent = v.who; $("spTe").textContent = v.te; $("spEn").textContent = v.en;
+    const o = win(t, v.at - .3, v.at + D[k] + 1.6, .3, .4); set("speech", { x: 0, y: 20 * (1 - o), o });
+  } else set("speech", { o: 0 });
+
+  // Subtitles
+  let sub = "";
+  for (const [k, txt] of Object.entries(SUBS)) if (t >= NARR[k] && t <= NARR[k] + D[k] + .25) sub = txt;
+  $("subText").textContent = sub;
+  const inShare = t > T.s6 + 1.5 && t < T.s7;
+  set("subs", { o: sub && !sp && !inShare ? 1 : 0 });
+
+  await Promise.all(pending);
+  await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+};
+window.DURATION = T.end;
+</script>
+</body>
+</html>

@@ -1,0 +1,160 @@
+@import "tailwindcss";
+
+/*
+ * Vakyam theme — "Bahi-khata" (the Indian shop ledger).
+ * Cream paper, brown ink, kumkum-maroon cover, haldi accent; sindoor red for money owed and
+ * leaf green for money received. Flat colours only: no gradients, glows or glass effects.
+ */
+@theme {
+  --font-sans: "Inter", "Noto Sans Devanagari", "Noto Sans Telugu", "Noto Sans Tamil",
+    "Noto Sans Kannada", "Noto Sans Malayalam", "Noto Sans Bengali", system-ui, -apple-system,
+    sans-serif;
+  --font-display: "Mukta", "Noto Sans Devanagari", "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Kumkum maroon — the ledger's cloth cover. Primary actions and brand. */
+  --color-brand-50: #faf0ef;
+  --color-brand-100: #f3dcd9;
+  --color-brand-200: #e6b8b2;
+  --color-brand-300: #d18c84;
+  --color-brand-400: #b45f56;
+  --color-brand-500: #953c34;
+  --color-brand-600: #7d2822;
+  --color-brand-700: #67201b;
+  --color-brand-800: #521a17;
+  --color-brand-900: #401512;
+
+  /* Haldi (turmeric) — highlights, attention, "waiting". */
+  --color-haldi-50: #fdf8ec;
+  --color-haldi-100: #faeecd;
+  --color-haldi-200: #f3da97;
+  --color-haldi-300: #eac25f;
+  --color-haldi-400: #dea836;
+  --color-haldi-500: #c98c14;
+  --color-haldi-600: #a8710d;
+  --color-haldi-700: #85580e;
+  --color-haldi-800: #6a4611;
+  --color-haldi-900: #563912;
+
+  /* Earth — warm paper and ink neutrals. */
+  --color-earth-50: #faf6ee;
+  --color-earth-100: #f3ecdf;
+  --color-earth-200: #e7ddca;
+  --color-earth-300: #d5c6ab;
+  --color-earth-400: #a6957c;
+  --color-earth-500: #7b6b58;
+  --color-earth-600: #5f5142;
+  --color-earth-700: #493e32;
+  --color-earth-800: #352c23;
+  --color-earth-900: #2a2119;
+
+  /* Sindoor — money owed, delete, errors (brighter than the maroon brand). */
+  --color-sindoor-50: #fef1ed;
+  --color-sindoor-100: #fcdcd2;
+  --color-sindoor-200: #f8b6a4;
+  --color-sindoor-300: #f08b72;
+  --color-sindoor-400: #e46241;
+  --color-sindoor-500: #d44522;
+  --color-sindoor-600: #bb3616;
+  --color-sindoor-700: #9a2c13;
+  --color-sindoor-800: #7b2513;
+  --color-sindoor-900: #652012;
+
+  /* Leaf — money received, success. */
+  --color-leaf-50: #eef6ef;
+  --color-leaf-100: #d6eadb;
+  --color-leaf-200: #acd4b6;
+  --color-leaf-300: #7eb98e;
+  --color-leaf-400: #509b66;
+  --color-leaf-500: #307f48;
+  --color-leaf-600: #24683b;
+  --color-leaf-700: #1e5432;
+  --color-leaf-800: #19432a;
+  --color-leaf-900: #143623;
+
+  /* Neel (indigo dye) — information. */
+  --color-neel-50: #eef2f8;
+  --color-neel-100: #d9e1ef;
+  --color-neel-200: #b3c3de;
+  --color-neel-300: #8aa1c9;
+  --color-neel-400: #607fb0;
+  --color-neel-500: #436394;
+  --color-neel-600: #344e78;
+  --color-neel-700: #2b405f;
+  --color-neel-800: #24344c;
+  --color-neel-900: #1d2a3d;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--color-earth-50);
+    color: var(--color-earth-900);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+  }
+
+  ::selection {
+    background-color: var(--color-haldi-200);
+    color: var(--color-earth-900);
+  }
+}
+
+/*
+ * Kolam / toran border: a flat repeating line-and-dot motif, the kind drawn at Indian doorsteps
+ * and printed on ledger covers. Used as a thin decorative band, never as a background.
+ */
+.kolam-border {
+  height: 12px;
+  background-repeat: repeat-x;
+  background-size: 24px 12px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='12' viewBox='0 0 24 12'%3E%3Cpath d='M0 6 L6 1 L12 6 L18 11 L24 6' fill='none' stroke='%23c98c14' stroke-width='1.2'/%3E%3Ccircle cx='6' cy='6' r='1.3' fill='%237d2822'/%3E%3Ccircle cx='18' cy='6' r='1.3' fill='%237d2822'/%3E%3C/svg%3E");
+}
+
+.kolam-border-soft {
+  height: 10px;
+  background-repeat: repeat-x;
+  background-size: 20px 10px;
+  opacity: 0.55;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='10' viewBox='0 0 20 10'%3E%3Cpath d='M0 5 L5 1 L10 5 L15 9 L20 5' fill='none' stroke='%23c98c14' stroke-width='1'/%3E%3Ccircle cx='10' cy='5' r='1.1' fill='%237d2822'/%3E%3C/svg%3E");
+}
+
+.indic-script {
+  font-family: "Noto Sans Telugu", "Noto Sans Devanagari", "Noto Sans Tamil",
+    "Noto Sans Kannada", "Noto Sans Malayalam", "Noto Sans Bengali", "Inter", sans-serif;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Flat voice bars (VoiceBars component). */
+@keyframes voice-bar {
+  0%,
+  100% {
+    transform: scaleY(0.45);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.voice-bar {
+  transform-origin: center;
+  animation: voice-bar 1.1s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .voice-bar {
+    animation: none;
+  }
+}

@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Indian Languages STT Benchmark — Voice Recorder</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --panel: #1e293b;
+      --panel-2: #0b1220;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-hover: #0ea5e9;
+      --danger: #ef4444;
+      --success: #22c55e;
+      --warn: #f59e0b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 24px 16px 48px;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 1.45rem;
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin: 4px 0 0;
+    }
+    .badges {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .badge {
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+    }
+    .badge.ok { border-color: rgba(34, 197, 94, 0.5); color: #86efac; }
+    .badge.missing { border-color: rgba(239, 68, 68, 0.5); color: #fca5a5; }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 1.05rem;
+    }
+    .recorder-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    button {
+      cursor: pointer;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      transition: background 0.15s, opacity 0.15s;
+    }
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-record { background: var(--danger); color: white; }
+    .btn-stop { background: #475569; color: white; }
+    .btn-primary { background: var(--accent); color: #082f49; }
+    .btn-primary:hover:not(:disabled) { background: var(--accent-hover); }
+    .btn-secondary {
+      background: transparent;
+      color: var(--text);
+      border-color: var(--border);
+    }
+    .timer {
+      font-variant-numeric: tabular-nums;
+      font-size: 1.1rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+    }
+    .timer.warn { color: var(--warn); border-color: rgba(245, 158, 11, 0.5); }
+    canvas#meter {
+      width: 100%;
+      height: 54px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      display: block;
+      margin-bottom: 12px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    label {
+      display: block;
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    select, textarea, input[type="file"] {
+      width: 100%;
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 10px;
+      font-size: 0.92rem;
+      font-family: inherit;
+    }
+    textarea {
+      min-height: 74px;
+      resize: vertical;
+    }
+    .audio-preview {
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+    audio { max-width: 100%; height: 38px; }
+    .status-line {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+    .error-banner {
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      color: #fecaca;
+      padding: 10px 12px;
+      border-radius: 8px;
+      margin-top: 12px;
+      display: none;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      font-size: 0.92rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    th { color: var(--muted); font-weight: 600; }
+    .transcripts {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .transcript-box {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+    }
+    .transcript-box h3 {
+      margin: 0 0 8px;
+      font-size: 0.95rem;
+      color: var(--accent);
+    }
+    .transcript-text {
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-size: 0.96rem;
+    }
+    .meta-kv {
+      font-size: 0.82rem;
+      color: var(--muted);
+      word-break: break-all;
+    }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Indian Languages STT Benchmark</h1>
+        <p class="subtitle">Record speech directly from your microphone and compare Sarvam Saaras v4 vs Groq Whisper Large v3 Turbo.</p>
+      </div>
+      <div class="badges">
+        <span id="sarvamBadge" class="badge">Sarvam: checking...</span>
+        <span id="groqBadge" class="badge">Groq: checking...</span>
+      </div>
+    </header>
+
+    <section class="card">
+      <h2>1. Record or Select Audio</h2>
+      <div class="recorder-row">
+        <button id="recordBtn" class="btn-record">Start Recording</button>
+        <button id="stopBtn" class="btn-stop" disabled>Stop</button>
+        <span id="timer" class="timer">00:00.0 / 00:30.0</span>
+        <span id="audioSourceLabel" class="status-line" style="margin: 0;">No audio recorded yet.</span>
+      </div>
+      <canvas id="meter" width="900" height="54"></canvas>
+
+      <div class="grid">
+        <div>
+          <label for="fileInput">Or upload an existing audio file (WAV, MP3, M4A, FLAC, OGG, WEBM)</label>
+          <input id="fileInput" type="file" accept=".wav,.mp3,.m4a,.flac,.ogg,.webm,.mp4,audio/*" />
+        </div>
+      </div>
+
+      <div id="previewContainer" class="audio-preview hidden">
+        <audio id="audioPreview" controls></audio>
+        <button id="clearAudioBtn" class="btn-secondary" type="button">Clear</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>2. Benchmark Options</h2>
+      <div class="grid">
+        <div>
+          <label for="languageSelect">Spoken Language</label>
+          <select id="languageSelect">
+            <option value="">Auto-detect (Default)</option>
+            <option value="te">Telugu (te / te-IN)</option>
+            <option value="ml">Malayalam (ml / ml-IN)</option>
+            <option value="hi">Hindi (hi / hi-IN)</option>
+            <option value="ta">Tamil (ta / ta-IN)</option>
+            <option value="kn">Kannada (kn / kn-IN)</option>
+            <option value="bn">Bengali (bn / bn-IN)</option>
+            <option value="mr">Marathi (mr / mr-IN)</option>
+            <option value="gu">Gujarati (gu / gu-IN)</option>
+            <option value="pa">Punjabi (pa / pa-IN)</option>
+            <option value="en">English (en / en-IN)</option>
+          </select>
+        </div>
+        <div>
+          <label for="modeSelect">Sarvam Transcription Mode</label>
+          <select id="modeSelect">
+            <option value="transcribe">transcribe (Standard native script)</option>
+            <option value="codemix">codemix (Indic + English)</option>
+            <option value="verbatim">verbatim (Word-for-word)</option>
+            <option value="translit">translit (Latin/Roman script)</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="margin-top: 12px;">
+        <label for="referenceInput">Optional Ground-Truth Reference Transcript (for WER &amp; CER)</label>
+        <textarea id="referenceInput" placeholder="Paste or type what you spoke to compute WER and CER..."></textarea>
+      </div>
+
+      <div style="margin-top: 14px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+        <button id="runBtn" class="btn-primary" disabled>Run STT Benchmark</button>
+        <span id="runStatus" class="status-line" style="margin: 0;">Record or choose an audio file first.</span>
+      </div>
+      <div id="errorBanner" class="error-banner"></div>
+    </section>
+
+    <section id="resultsCard" class="card hidden">
+      <h2>3. Comparison Results</h2>
+      <div id="metaSummary" class="meta-kv"></div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Metric</th>
+            <th>Sarvam Saaras v4</th>
+            <th>Groq Whisper</th>
+          </tr>
+        </thead>
+        <tbody id="comparisonBody"></tbody>
+      </table>
+
+      <div class="transcripts">
+        <div class="transcript-box">
+          <h3>Sarvam AI — saaras:v4</h3>
+          <div id="sarvamTranscript" class="transcript-text"></div>
+        </div>
+        <div class="transcript-box">
+          <h3>Groq — whisper-large-v3-turbo</h3>
+          <div id="groqTranscript" class="transcript-text"></div>
+        </div>
+      </div>
+
+      <div id="savedPaths" class="meta-kv" style="margin-top: 12px;"></div>
+    </section>
+  </div>
+
+  <script>
+    const recordBtn = document.getElementById("recordBtn");
+    const stopBtn = document.getElementById("stopBtn");
+    const runBtn = document.getElementById("runBtn");
+    const clearAudioBtn = document.getElementById("clearAudioBtn");
+    const fileInput = document.getElementById("fileInput");
+    const timerEl = document.getElementById("timer");
+    const meterCanvas = document.getElementById("meter");
+    const meterCtx = meterCanvas.getContext("2d");
+    const previewContainer = document.getElementById("previewContainer");
+    const audioPreview = document.getElementById("audioPreview");
+    const audioSourceLabel = document.getElementById("audioSourceLabel");
+    const languageSelect = document.getElementById("languageSelect");
+    const modeSelect = document.getElementById("modeSelect");
+    const referenceInput = document.getElementById("referenceInput");
+    const runStatus = document.getElementById("runStatus");
+    const errorBanner = document.getElementById("errorBanner");
+    const resultsCard = document.getElementById("resultsCard");
+    const metaSummary = document.getElementById("metaSummary");
+    const comparisonBody = document.getElementById("comparisonBody");
+    const sarvamTranscript = document.getElementById("sarvamTranscript");
+    const groqTranscript = document.getElementById("groqTranscript");
+    const savedPaths = document.getElementById("savedPaths");
+
+    let activeBlob = null;
+    let activeFilename = null;
+    let previewUrl = null;
+
+    let audioCtx = null;
+    let mediaStream = null;
+    let processorNode = null;
+    let analyserNode = null;
+    let recordedChunks = [];
+    let recordingSampleRate = 16000;
+    let recordStartMs = 0;
+    let timerInterval = null;
+    let meterRaf = null;
+
+    function showError(msg) {
+      errorBanner.textContent = msg;
+      errorBanner.style.display = "block";
+    }
+
+    function clearError() {
+      errorBanner.textContent = "";
+      errorBanner.style.display = "none";
+    }
+
+    function setAudioBlob(blob, filename) {
+      activeBlob = blob;
+      activeFilename = filename;
+      if (previewUrl) URL.revokeObjectURL(previewUrl);
+      previewUrl = URL.createObjectURL(blob);
+      audioPreview.src = previewUrl;
+      previewContainer.classList.remove("hidden");
+      audioSourceLabel.textContent = `Ready: ${filename} (${(blob.size / 1024).toFixed(1)} KB)`;
+      runBtn.disabled = false;
+      runStatus.textContent = "Ready to benchmark both providers sequentially.";
+    }
+
+    function clearAudio() {
+      activeBlob = null;
+      activeFilename = null;
+      if (previewUrl) URL.revokeObjectURL(previewUrl);
+      previewUrl = null;
+      audioPreview.removeAttribute("src");
+      previewContainer.classList.add("hidden");
+      fileInput.value = "";
+      audioSourceLabel.textContent = "No audio recorded yet.";
+      runBtn.disabled = true;
+      runStatus.textContent = "Record or choose an audio file first.";
+      timerEl.textContent = "00:00.0 / 00:30.0";
+      timerEl.classList.remove("warn");
+    }
+
+    clearAudioBtn.addEventListener("click", clearAudio);
+
+    fileInput.addEventListener("change", () => {
+      clearError();
+      const file = fileInput.files && fileInput.files[0];
+      if (!file) return;
+      setAudioBlob(file, file.name);
+    });
+
+    function drawIdleMeter() {
+      meterCtx.fillStyle = "#0b1220";
+      meterCtx.fillRect(0, 0, meterCanvas.width, meterCanvas.height);
+      meterCtx.strokeStyle = "#334155";
+      meterCtx.beginPath();
+      meterCtx.moveTo(0, meterCanvas.height / 2);
+      meterCtx.lineTo(meterCanvas.width, meterCanvas.height / 2);
+      meterCtx.stroke();
+    }
+    drawIdleMeter();
+
+    function drawWaveform() {
+      if (!analyserNode) return;
+      const data = new Uint8Array(analyserNode.fftSize);
+      analyserNode.getByteTimeDomainData(data);
+
+      meterCtx.fillStyle = "#0b1220";
+      meterCtx.fillRect(0, 0, meterCanvas.width, meterCanvas.height);
+      meterCtx.lineWidth = 2;
+      meterCtx.strokeStyle = "#38bdf8";
+      meterCtx.beginPath();
+
+      const sliceWidth = meterCanvas.width / data.length;
+      let x = 0;
+      for (let i = 0; i < data.length; i++) {
+        const v = data[i] / 128.0;
+        const y = (v * meterCanvas.height) / 2;
+        if (i === 0) meterCtx.moveTo(x, y);
+        else meterCtx.lineTo(x, y);
+        x += sliceWidth;
+      }
+      meterCtx.lineTo(meterCanvas.width, meterCanvas.height / 2);
+      meterCtx.stroke();
+      meterRaf = requestAnimationFrame(drawWaveform);
+    }
+
+    function mergeFloat32Chunks(chunks) {
+      let totalLength = 0;
+      for (const c of chunks) totalLength += c.length;
+      const merged = new Float32Array(totalLength);
+      let offset = 0;
+      for (const c of chunks) {
+        merged.set(c, offset);
+        offset += c.length;
+      }
+      return merged;
+    }
+
+    function downsampleTo16k(samples, inputRate, targetRate = 16000) {
+      if (inputRate === targetRate) return samples;
+      const ratio = inputRate / targetRate;
+      const newLength = Math.round(samples.length / ratio);
+      const result = new Float32Array(newLength);
+      for (let i = 0; i < newLength; i++) {
+        const start = Math.floor(i * ratio);
+        const end = Math.min(Math.floor((i + 1) * ratio), samples.length);
+        let sum = 0;
+        let count = 0;
+        for (let j = start; j < end; j++) {
+          sum += samples[j];
+          count++;
+        }
+        result[i] = count > 0 ? sum / count : 0;
+      }
+      return result;
+    }
+
+    function encodeWavPcm16(samples, sampleRate) {
+      const buffer = new ArrayBuffer(44 + samples.length * 2);
+      const view = new DataView(buffer);
+
+      function writeStr(offset, str) {
+        for (let i = 0; i < str.length; i++) {
+          view.setUint8(offset + i, str.charCodeAt(i));
+        }
+      }
+
+      writeStr(0, "RIFF");
+      view.setUint32(4, 36 + samples.length * 2, true);
+      writeStr(8, "WAVE");
+      writeStr(12, "fmt ");
+      view.setUint32(16, 16, true);
+      view.setUint16(20, 1, true); // PCM
+      view.setUint16(22, 1, true); // Mono
+      view.setUint32(24, sampleRate, true);
+      view.setUint32(28, sampleRate * 2, true);
+      view.setUint16(32, 2, true);
+      view.setUint16(34, 16, true);
+      writeStr(36, "data");
+      view.setUint32(40, samples.length * 2, true);
+
+      let offset = 44;
+      for (let i = 0; i < samples.length; i++, offset += 2) {
+        const clamped = Math.max(-1, Math.min(1, samples[i]));
+        view.setInt16(offset, clamped < 0 ? clamped * 0x8000 : clamped * 0x7fff, true);
+      }
+      return new Blob([view], { type: "audio/wav" });
+    }
+
+    recordBtn.addEventListener("click", async () => {
+      clearError();
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        showError("Browser microphone capture is unavailable in this context. Use http://127.0.0.1 or upload an audio file.");
+        return;
+      }
+      try {
+        mediaStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        recordingSampleRate = audioCtx.sampleRate;
+
+        const source = audioCtx.createMediaStreamSource(mediaStream);
+        analyserNode = audioCtx.createAnalyser();
+        analyserNode.fftSize = 1024;
+
+        processorNode = audioCtx.createScriptProcessor(4096, 1, 1);
+        recordedChunks = [];
+        processorNode.onaudioprocess = (event) => {
+          const channelData = event.inputBuffer.getChannelData(0);
+          recordedChunks.push(new Float32Array(channelData));
+        };
+
+        source.connect(analyserNode);
+        analyserNode.connect(processorNode);
+        processorNode.connect(audioCtx.destination);
+
+        recordStartMs = performance.now();
+        timerEl.classList.remove("warn");
+        timerInterval = setInterval(() => {
+          const elapsedSec = (performance.now() - recordStartMs) / 1000;
+          const mins = String(Math.floor(elapsedSec / 60)).padStart(2, "0");
+          const secs = (elapsedSec % 60).toFixed(1).padStart(4, "0");
+          timerEl.textContent = `${mins}:${secs} / 00:30.0`;
+          if (elapsedSec > 25) timerEl.classList.add("warn");
+        }, 100);
+
+        drawWaveform();
+        recordBtn.disabled = true;
+        stopBtn.disabled = false;
+        runBtn.disabled = true;
+        audioSourceLabel.textContent = "Recording from microphone...";
+      } catch (err) {
+        showError(`Microphone access failed: ${err.message || err}`);
+      }
+    });
+
+    stopBtn.addEventListener("click", async () => {
+      if (timerInterval) clearInterval(timerInterval);
+      if (meterRaf) cancelAnimationFrame(meterRaf);
+      if (processorNode) processorNode.disconnect();
+      if (analyserNode) analyserNode.disconnect();
+      if (mediaStream) mediaStream.getTracks().forEach((t) => t.stop());
+      if (audioCtx) await audioCtx.close();
+
+      analyserNode = null;
+      processorNode = null;
+      mediaStream = null;
+      audioCtx = null;
+      drawIdleMeter();
+
+      const merged = mergeFloat32Chunks(recordedChunks);
+      const downsampled = downsampleTo16k(merged, recordingSampleRate, 16000);
+      const wavBlob = encodeWavPcm16(downsampled, 16000);
+
+      const stamp = new Date().toISOString().replace(/[:.]/g, "-").slice(0, 19);
+      setAudioBlob(wavBlob, `mic_recording_${stamp}.wav`);
+
+      recordBtn.disabled = false;
+      stopBtn.disabled = true;
+    });
+
+    function blobToBase64(blob) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const result = String(reader.result || "");
+          const commaIdx = result.indexOf(",");
+          resolve(commaIdx >= 0 ? result.slice(commaIdx + 1) : result);
+        };
+        reader.onerror = () => reject(reader.error);
+        reader.readAsDataURL(blob);
+      });
+    }
+
+    function fmtRate(val) {
+      return val === null || val === undefined
+        ? "N/A"
+        : `${(val * 100).toFixed(2)}% (${val.toFixed(4)})`;
+    }
+
+    function fmtLatency(val) {
+      return val === null || val === undefined ? "N/A" : `${Number(val).toFixed(3)}s`;
+    }
+
+    function fmtStatus(provider) {
+      if (!provider) return "N/A";
+      return provider.success ? "SUCCESS" : `FAILED (${provider.error_type || "Error"})`;
+    }
+
+    runBtn.addEventListener("click", async () => {
+      if (!activeBlob) return;
+      clearError();
+      runBtn.disabled = true;
+      recordBtn.disabled = true;
+      runStatus.textContent = "Running Sarvam Saaras v4, then Groq Whisper sequentially...";
+
+      try {
+        const audioBase64 = await blobToBase64(activeBlob);
+        const payload = {
+          filename: activeFilename || "recording.wav",
+          audio_base64: audioBase64,
+          language: languageSelect.value || null,
+          mode: modeSelect.value || "transcribe",
+          reference_text: referenceInput.value,
+        };
+
+        const resp = await fetch("/api/benchmark", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        const data = await resp.json();
+        if (!resp.ok) {
+          throw new Error(data.error || `Server returned HTTP ${resp.status}`);
+        }
+
+        const result = data.result;
+        const sarvam = result.providers.sarvam;
+        const groq = result.providers.groq;
+        const meta = result.audio_metadata;
+
+        metaSummary.textContent =
+          `Test ID: ${result.test_id} | File: ${meta.filename} | ` +
+          `Duration: ${meta.duration_seconds !== null ? meta.duration_seconds.toFixed(2) + "s" : "N/A"} | ` +
+          `Preprocessing: ${result.timing.preprocessing_seconds.toFixed(4)}s | ` +
+          `Total Elapsed: ${result.timing.total_elapsed_seconds.toFixed(4)}s | ` +
+          `SHA-256: ${meta.sha256}`;
+
+        const rows = [
+          ["Status", fmtStatus(sarvam), fmtStatus(groq)],
+          ["Detected language", (sarvam && sarvam.language) || "N/A", (groq && groq.language) || "N/A"],
+          ["Latency", fmtLatency(sarvam && sarvam.latency_seconds), fmtLatency(groq && groq.latency_seconds)],
+          ["WER", sarvam && sarvam.success ? fmtRate(sarvam.metrics.wer) : "N/A", groq && groq.success ? fmtRate(groq.metrics.wer) : "N/A"],
+          ["CER", sarvam && sarvam.success ? fmtRate(sarvam.metrics.cer) : "N/A", groq && groq.success ? fmtRate(groq.metrics.cer) : "N/A"],
+        ];
+
+        comparisonBody.innerHTML = rows
+          .map(
+            ([m, s, g]) =>
+              `<tr><td><strong>${m}</strong></td><td>${s}</td><td>${g}</td></tr>`
+          )
+          .join("");
+
+        sarvamTranscript.textContent =
+          sarvam && sarvam.success
+            ? sarvam.transcript || "(empty transcript)"
+            : `ERROR (${sarvam?.error_type || "Error"}): ${sarvam?.error || "Unknown error"}`;
+
+        groqTranscript.textContent =
+          groq && groq.success
+            ? groq.transcript || "(empty transcript)"
+            : `ERROR (${groq?.error_type || "Error"}): ${groq?.error || "Unknown error"}`;
+
+        savedPaths.textContent =
+          `Saved JSON: ${data.json_report_path || "N/A"} | Saved Markdown: ${data.markdown_report_path || "N/A"}`;
+
+        resultsCard.classList.remove("hidden");
+        runStatus.textContent = "Benchmark complete.";
+      } catch (err) {
+        showError(err.message || String(err));
+        runStatus.textContent = "Benchmark failed.";
+      } finally {
+        runBtn.disabled = !activeBlob;
+        recordBtn.disabled = false;
+      }
+    });
+
+    async function loadHealth() {
+      try {
+        const resp = await fetch("/api/health");
+        const data = await resp.json();
+        const sBadge = document.getElementById("sarvamBadge");
+        const gBadge = document.getElementById("groqBadge");
+        sBadge.textContent = data.sarvam_configured ? "Sarvam Key: Ready" : "Sarvam Key: Missing";
+        sBadge.classList.add(data.sarvam_configured ? "ok" : "missing");
+        gBadge.textContent = data.groq_configured ? "Groq Key: Ready" : "Groq Key: Missing";
+        gBadge.classList.add(data.groq_configured ? "ok" : "missing");
+      } catch (_) {}
+    }
+    loadHealth();
+  </script>
+</body>
+</html>

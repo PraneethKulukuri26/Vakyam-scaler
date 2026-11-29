@@ -1,0 +1,46 @@
+# Environment and secrets
+.env
+.env.*
+**/.env
+**/.env.*
+!.env.example
+!**/.env.example
+!.env.production.example
+!**/.env.production.example
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# Benchmark outputs and local audio samples
+stt-benchmark/results/*
+!stt-benchmark/results/.gitkeep
+stt-benchmark/samples/*
+!stt-benchmark/samples/.gitkeep
+
+# OS and IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
+
+# Node / frontend build output
+node_modules/
+dist/
+dist-ssr/
+*.tsbuildinfo
+*.local
+
+# Local tooling
+.claude/
+
+# Runtime data (SQLite DB, recordings) if ever written locally
+*.db
+*.sqlite3

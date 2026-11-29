@@ -1,0 +1,48 @@
+# One-command start:  docker compose up --build
+# Then open http://localhost:3000
+#
+# No API keys or .env file are needed to start. Speech-to-text (Sarvam) and LLM (Gemini)
+# features show a "key not set" message until you add keys to services/voice-engine/.env
+# (copy services/voice-engine/.env.example).
+
+services:
+  voice-engine:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: production
+    env_file:
+      - path: ./services/voice-engine/.env
+        required: false
+    environment:
+      APP_ENV: ${APP_ENV:-development}
+      AUTH_ENABLED: ${AUTH_ENABLED:-false}
+      SQLITE_DB_PATH: /tmp/scalar-data/vakyam.db
+    # Internal only: the web container proxies /api to it.
+    # Uncomment to reach the API (and Swagger at /docs) directly on the host.
+    # ports:
+    #   - "8000:8000"
+    expose:
+      - "8000"
+    volumes:
+      - scalar_data:/tmp/scalar-data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-m", "voice_engine.healthcheck"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+
+  web:
+    build:
+      context: ./apps/landing-page
+    ports:
+      - "3000:80"
+    depends_on:
+      voice-engine:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  scalar_data:
