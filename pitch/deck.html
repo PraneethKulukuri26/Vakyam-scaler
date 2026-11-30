@@ -199,7 +199,7 @@
     <tr><th style="width:15%">Dependency</th><th style="width:17%">Used for</th><th style="width:17%">Cost today</th><th style="width:21%">Risk</th><th>What happens / our mitigation</th></tr>
     <tr><td><b>Sarvam AI</b> (saaras speech-to-text)</td><td>Indian-language and code-mixed speech-to-text</td><td>₹30 per hour of audio, billed per second</td><td>Price rise, quota limits, outages (we saw dropped connections during testing)</td><td>STT adapter interface: switch to another provider (Groq Whisper already benchmarked in our repo's stt-benchmark) by configuration. Typed input always works. Client retries once on dropped connections.</td></tr>
     <tr><td><b>Google Gemini</b> (3.1 Flash-Lite)</td><td>Turning text into structured actions (credit, payment, list items, form answers)</td><td>$0.25 input / $1.50 output per 1M tokens (≈ ₹0.09 per entry)</td><td>Price changes, rate limits, model deprecation, timeouts</td><td>LLM adapter interface with schema validation that does not change when the model does: swap to another hosted or open model. Bounded retries; prompt caching and batching cut cost.</td></tr>
-    <tr><td><b>WhatsApp</b></td><td>Today: sending statements. Finale: voice-note bot (WhatsApp Business Platform)</td><td>Today free (plain share link). Bot: replies to user messages are low-cost; reminders and summaries we send are paid per message</td><td>Meta pricing changes, business verification, platform rules</td><td>The web app and share links keep working without WhatsApp; statements also go by SMS, QR or PDF/image; reminder volume is capped per plan.</td></tr>
+    <tr><td><b>WhatsApp</b></td><td>Today: sending statements. Planned: voice-note bot (WhatsApp Business Platform)</td><td>Today free (plain share link). Bot: replies to user messages are low-cost; reminders and summaries we send are paid per message</td><td>Meta pricing changes, business verification, platform rules</td><td>The web app and share links keep working without WhatsApp; statements also go by SMS, QR or PDF/image; reminder volume is capped per plan.</td></tr>
     <tr><td><b>Hosting</b> (Docker on a VM)</td><td>Web app + voice engine</td><td>One small VM, roughly ₹1–3k/month at pilot scale</td><td>Provider lock-in, scale</td><td>Everything is containerised (docker compose); runs on any cloud or on-prem server.</td></tr>
     <tr><td><b>Database</b> (SQLite on a volume)</td><td>Accounts, entries, forms</td><td>Free</td><td>Concurrency at scale</td><td>Repository interfaces allow moving to PostgreSQL without touching product code.</td></tr>
   </table>
@@ -269,16 +269,16 @@
       <li>30-day retention; AI cost per entry vs revenue per shop.</li></ul></div>
   </div>
   <div class="card" style="margin-top:18px"><h3>Milestones</h3>
-    <p><b>Finale build:</b> Vakyam on WhatsApp (voice notes, daily summary, reminders with UPI links) and offline recording; then the voice keyboard and Android autofill. <b>6 months:</b> 1,000 active shops, 3 survey pilots. <b>12 months:</b> 10,000 shops, first API partner, break-even AI cost per shop on Pro.</p></div>
+    <p><b>Next features:</b> Vakyam on WhatsApp (voice notes, daily summary, reminders with UPI links) and offline recording; then the voice keyboard and Android autofill. <b>6 months:</b> 1,000 active shops, 3 survey pilots. <b>12 months:</b> 10,000 shops, first API partner, break-even AI cost per shop on Pro.</p></div>
   <div class="foot"><span>Vakyam · Pitch deck</span><span>11</span></div>
 </section>
 
-<!-- 12. Finale roadmap -->
+<!-- 12. Future features -->
 <section class="slide dense">
-  <div class="kicker">If selected for the finale · what we will build next</div>
+  <div class="kicker">Future features · product roadmap</div>
   <h2>From an app to <em>a voice layer inside WhatsApp and every app</em></h2>
   <div class="grid g3">
-    <div class="card hl"><span class="tag">Finale build</span>
+    <div class="card hl"><span class="tag">Phase 1 · Next</span>
       <h3>Vakyam on WhatsApp</h3>
       <ul>
         <li>Shopkeepers send a <b>WhatsApp voice note</b> (“रामू दो किलो चीनी अस्सी रुपये उधार”); Vakyam replies with the entry, new balance and Undo / Edit buttons.</li>
@@ -287,7 +287,7 @@
         <li>Payment reminders with a <b>UPI pay link</b>; balance updates when the customer pays.</li>
         <li>Offline recording that syncs when the network returns.</li>
       </ul></div>
-    <div class="card"><span class="tag">Next</span>
+    <div class="card"><span class="tag">Phase 2</span>
       <h3>Fill forms in any app by voice</h3>
       <ul>
         <li><b>Vakyam voice keyboard</b> (Android and iOS): speak in any Indian language and it types into whatever field is open, in any app.</li>
@@ -295,7 +295,7 @@
         <li><b>Ask your book by voice</b>: “Ramesh ka kitna baaki hai?”, “Is hafte kitna aaya?”.</li>
         <li>Survey supervisor dashboard: progress per worker, GPS and photo capture, export to Excel / ODK / Kobo.</li>
       </ul></div>
-    <div class="card"><span class="tag">Vision</span>
+    <div class="card"><span class="tag">Phase 3 · Vision</span>
       <h3>A floating Vakyam assistant</h3>
       <ul>
         <li>A <b>floating Vakyam button on top of every app</b>: tap it on any form, Vakyam reads the fields on screen, asks only for what is missing, and fills the form after you speak.</li>
@@ -321,7 +321,7 @@
       <li><b>Depends on:</b> Sarvam speech-to-text and Gemini, each behind a replaceable adapter; typed input and manual entry keep working if either fails; ≈ ₹0.10–0.22 per spoken entry.</li>
       <li><b>Launch:</b> 50-shop door-to-door pilot → customer-statement loop and distributors to 1,000 shops → survey pilots with NGOs.</li>
       <li><b>Status:</b> working prototype, one-command Docker start, real measurements, 133 automated tests.</li>
-      <li><b>Next (finale):</b> Vakyam inside WhatsApp, then voice form-filling in any app via a voice keyboard, autofill and a floating assistant.</li></ul></div>
+      <li><b>Future features:</b> Vakyam inside WhatsApp, then voice form-filling in any app via a voice keyboard, autofill and a floating assistant.</li></ul></div>
   </div>
   <p class="lead" style="margin-top:22px"><b>Code:</b> github.com/PraneethKulukuri26/Vakyam-scaler · <b>Live:</b> vakyam-esp.duckdns.org · <b>Video:</b> youtu.be/LBz4I28HkRk</p>
   <div class="foot"><span>Vakyam · Pitch deck</span><span>13</span></div>
