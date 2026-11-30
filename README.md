@@ -5,7 +5,7 @@
 > “रामू, दो किलो चीनी, अस्सी रुपये उधार। और लक्ष्मी ने पाँच सौ pay कर दिए।”
 > → **Ramu +₹80 credit** (sugar 2 kg) · **Lakshmi −₹500 paid** · balances updated.
 
-- **Live demo:** http://vakyam-esp.duckdns.org
+- **Live demo:** https://vakyam-esp.duckdns.org (sign up with any email; voice works over HTTPS)
 - **Demo video (1:46):** https://youtu.be/LBz4I28HkRk
 - **Pitch deck (PDF):** [pitch/Vakyam-Pitch-Deck.pdf](pitch/Vakyam-Pitch-Deck.pdf)
 
