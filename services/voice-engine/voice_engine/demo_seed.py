@@ -535,16 +535,26 @@ def seed(api: Api) -> None:
     def workspace(name: str) -> str:
         return api.post("/auth/workspaces", {"name": name})["workspace"]["id"]
 
-    shop = workspace("Srinivas Kirana Store")
+    # Newest workspace is listed first in the app, so create the headline one last.
+    spaces = {
+        n: workspace(n)
+        for n in [
+            "Lakshmi Tailors",
+            "Anganwadi Survey – Kondapur",
+            "Home Groceries",
+            "Srinivas Kirana Store",
+        ]
+    }
+    shop = spaces["Srinivas Kirana Store"]
     seed_khata(api, shop)
     seed_list(api, shop, "Restock from wholesaler", "Order for Monday's market trip", RESTOCK)
 
-    home = workspace("Home Groceries")
+    home = spaces["Home Groceries"]
     print("lists…", flush=True)
     for title, desc, items in HOME_LISTS:
         seed_list(api, home, title, desc, items)
 
-    survey_ws = workspace("Anganwadi Survey – Kondapur")
+    survey_ws = spaces["Anganwadi Survey – Kondapur"]
     print("household surveys…", flush=True)
     templates = {
         t["key"]: t for t in api.call("GET", f"/workspaces/{survey_ws}/form-templates")["templates"]
@@ -572,7 +582,7 @@ def seed(api: Api) -> None:
     for values, children in NUTRITION:
         fill_form(api, survey_ws, pdef.get("key", key), np_, values, children, True)
 
-    tailor_ws = workspace("Lakshmi Tailors")
+    tailor_ws = spaces["Lakshmi Tailors"]
     print("tailor measurements…", flush=True)
     tailor_key = next(k for k in templates if k.startswith("tailor"))
     tp = field_paths(templates[tailor_key])
