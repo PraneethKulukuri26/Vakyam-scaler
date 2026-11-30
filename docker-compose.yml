@@ -1,5 +1,5 @@
 # One-command start:  docker compose up --build
-# Then open http://localhost:3000
+# Then open http://localhost:3500   (change the host port with WEB_PORT in .env)
 #
 # No API keys or .env file are needed to start. Speech-to-text (Sarvam) and LLM (Gemini)
 # features show a "key not set" message until you add keys to the root .env file
@@ -38,7 +38,7 @@ services:
     build:
       context: ./apps/landing-page
     ports:
-      - "3000:80"
+      - "${WEB_PORT:-3500}:80"
     depends_on:
       voice-engine:
         condition: service_healthy

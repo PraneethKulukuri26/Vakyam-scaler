@@ -7,7 +7,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 const ROOT = process.cwd();
-const APP = "http://localhost:3000";
+const APP = process.env.VAKYAM_URL || "http://localhost:3500";
 const CHROME = path.join(process.env.LOCALAPPDATA, "ms-playwright/chromium-1228/chrome-win64/chrome.exe");
 const acct = JSON.parse(fs.readFileSync("tools/demo-account.json", "utf8"));
 const take = process.argv[2];

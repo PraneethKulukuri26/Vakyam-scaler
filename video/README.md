@@ -2,7 +2,7 @@
 
 Watch: https://youtu.be/LBz4I28HkRk
 
-Everything here is reproducible from the real running app (`docker compose up`, port 3000).
+Everything here is reproducible from the real running app (`docker compose up`, port 3500).
 
 | Step | Command (run from `video/`) | Output |
 |---|---|---|

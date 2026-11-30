@@ -1,6 +1,7 @@
 """Create a fresh local demo account + workspace and seed the credit book (typed input)."""
 import json, secrets, sys, httpx
-B = "http://localhost:3000/api/v1"
+import os
+B = os.environ.get("VAKYAM_URL", "http://localhost:3500") + "/api/v1"
 acct = {"identifier": f"srinivas.kirana.{secrets.token_hex(3)}@example.test",
         "password": "Demo-" + secrets.token_urlsafe(9), "display_name": "Srinivas"}
 c = httpx.Client(timeout=120)

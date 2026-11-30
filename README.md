@@ -21,7 +21,7 @@ cd Vakyam-scaler
 docker compose up --build
 ```
 
-Open **http://localhost:3000**. The first build downloads the base images and takes about 3 minutes (internet needed); later starts take seconds.
+Open **http://localhost:3500**. The first build downloads the base images and takes about 3 minutes (internet needed); later starts take seconds.
 
 - **No API keys or `.env` file are needed to start.** The app, sign-up, onboarding, workspaces, credit book, lists and forms library all open and work.
 - Turning speech or free text into entries needs the AI keys; without them the app shows a clear message instead of failing, e.g. *“AI key not set. Add GEMINI_API_KEY to the root .env file to enable this feature.”*
@@ -66,7 +66,7 @@ docker compose up -d --force-recreate
 
 ```text
  Browser (phone or desktop)
-        │  http://localhost:3000
+        │  http://localhost:3500
         ▼
  ┌──────────────────────────┐        ┌──────────────────────────────────────────┐
  │ web  (nginx)             │  /api  │ voice-engine  (FastAPI, Python 3.11)     │
@@ -83,7 +83,7 @@ docker compose up -d --force-recreate
 - **Provider-independent:** STT and LLM providers sit behind adapter interfaces (`voice_engine/adapters/outbound/`), so a vendor can be swapped without touching the apps.
 - **Structured validation:** every AI result is validated against a schema before anything is written; money is never guessed.
 - **Graceful without keys:** missing keys produce a 503 “not configured” response, never a crash.
-- Only port **3000** is published; the API is reachable through it at `/api/v1/...`.
+- Only port **3500** is published (set `WEB_PORT` in `.env` to change it); the API is reachable through it at `/api/v1/...`.
 
 Deeper design notes: [docs/architecture](docs/architecture/overview.md) · [Voice Engine](docs/architecture/voice-engine.md) · [ADRs](docs/architecture/architectural-decisions.md) · [Roadmap](docs/architecture/implementation-roadmap.md)
 
@@ -93,7 +93,7 @@ Deeper design notes: [docs/architecture](docs/architecture/overview.md) · [Voic
 
 ```text
 .
-├── docker-compose.yml          # ← one-command start: web (port 3000) + voice-engine
+├── docker-compose.yml          # ← one-command start: web (port 3500) + voice-engine
 ├── Dockerfile                  # voice-engine image (production + development targets)
 ├── apps/landing-page/          # React web app (Dockerfile + nginx.conf)
 ├── services/voice-engine/      # FastAPI backend (+ tests, evaluation datasets)
@@ -157,6 +157,6 @@ Both stacks use the same Compose project name, so stop one (`docker compose down
 ## Troubleshooting
 
 - **Build fails with `lookup registry-1.docker.io: no such host`:** Docker Desktop's network was not ready (common right after Docker starts). Wait a few seconds and run `docker compose up --build` again.
-- **Port 3000 already in use:** stop the other app, or change `"3000:80"` in `docker-compose.yml` to e.g. `"3001:80"`.
+- **Port 3500 already in use:** create a `.env` with e.g. `WEB_PORT=3600` (or copy `.env.example` and edit `WEB_PORT`), then run `docker compose up -d` again.
 - **Voice says “not configured”:** add keys as described in *Enable voice + AI*, then `docker compose up -d --force-recreate`.
-- **Microphone blocked:** browsers only allow the mic on `localhost` or HTTPS — open the app via `http://localhost:3000`, not a LAN IP.
+- **Microphone blocked:** browsers only allow the mic on `localhost` or HTTPS — open the app via `http://localhost:3500`, not a LAN IP.
