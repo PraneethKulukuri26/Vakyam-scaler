@@ -36,7 +36,7 @@ for k, (p, at) in enumerate(pad_parts):
     filters.append(f"[{k}]adelay={int(at*1000)}:all=1[p{k}]")
 filters.append("".join(f"[p{k}]" for k in range(len(pad_parts))) + f"amix=inputs={len(pad_parts)}:normalize=0,"
                f"lowpass=f=2200,aecho=0.8:0.6:140|260:0.25|0.15,atrim=0:{END},"
-               f"afade=t=in:d=2,afade=t=out:st={END-3}:d=3,volume=0.55[pad]")
+               f"afade=t=in:d=2,afade=t=out:st={END-3}:d=3,volume=2.1[pad]")
 subprocess.run(["ffmpeg", "-y", "-v", "error", *inputs, "-filter_complex", ";".join(filters), "-map", "[pad]",
                 "-ar", "48000", "-ac", "2", str(A / "pad.wav")], check=True)
 
@@ -54,7 +54,7 @@ subprocess.run(["ffmpeg", "-y", "-v", "error", *inputs, "-filter_complex", ";".j
 # ---------- 3. duck pad under voice, master ----------
 subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(A / "voice.wav"), "-i", str(A / "pad.wav"), "-filter_complex",
     "[0]asplit=2[v][key];"
-    "[1][key]sidechaincompress=threshold=0.02:ratio=8:attack=40:release=600:makeup=1[duck];"
+    "[1][key]sidechaincompress=threshold=0.03:ratio=6:attack=30:release=350:makeup=1[duck];"
     "[v][duck]amix=inputs=2:normalize=0,loudnorm=I=-15:TP=-1.5:LRA=11[out]",
     "-map", "[out]", "-ar", "48000", "-ac", "2", str(A / "mix.wav")], check=True)
 d = subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(A / "mix.wav")])

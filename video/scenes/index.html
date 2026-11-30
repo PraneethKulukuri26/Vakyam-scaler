@@ -3,8 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <title>Vakyam demo film v2</title>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Mukta:wght@500;600;700;800&family=Noto+Sans+Telugu:wght@500;600;700&family=Noto+Sans+Devanagari:wght@500;600;700&family=Kalam:wght@400;700&family=JetBrains+Mono:wght@500&display=block" rel="stylesheet" />
+<link href="fonts.css" rel="stylesheet" />
 <style>
   :root {
     --brand: #7d2822; --brand-d: #521a17; --brand-50: #faf0ef; --brand-100: #f3dcd9;
@@ -134,7 +133,10 @@
   .link { font: 600 30px/1.3 "JetBrains Mono", monospace; color: var(--earth-800); }
   .link b { color: var(--brand); font-weight: 600; }
   .closeL { position: absolute; left: 0; right: 0; text-align: center; font: 800 64px/1.1 Mukta; color: var(--earth-900); }
-  .node.cap { width: 330px; }
+  .node.cap { width: 340px; height: 168px; white-space: nowrap; line-height: 1.2; display: flex; flex-direction: column; justify-content: center; padding: 18px 22px; }
+  .node.cap small { margin-top: 10px; }
+  .node.io { display: flex; flex-direction: column; justify-content: center; }
+  .mic { display: inline-block; width: 26px; height: 26px; vertical-align: -3px; margin-right: 8px; }
 </style>
 </head>
 <body>
@@ -234,7 +236,7 @@
       <div class="step" id="f4"><b>4</b>Fill by voice, with smart follow-ups</div>
     </div>
 
-    <div class="badge" id="liveBadge"><span class="dot"></span>Real app · real time · uncut</div>
+    <div class="badge" id="liveBadge"><span class="dot"></span>Real app · live recording</div>
     <div class="badge" id="timer" style="font-variant-numeric: tabular-nums">⏱ 0.0 s</div>
     <div class="chip" id="skipChip">⏩ sped up</div>
 
@@ -261,14 +263,16 @@
     <div class="abs kicker" style="left:0; right:0; top:100px; text-align:center; color:var(--haldi-d)">Under the hood</div>
     <div class="abs headline" style="left:0; right:0; top:140px; text-align:center; font-size:58px">Provider-independent by design</div>
     <svg class="wires" id="wires"></svg>
-    <div class="node" id="nVoice" style="left:110px; top:350px; width:290px">🎙 Voice<small>Indian languages, mixed</small></div>
-    <div class="node core" id="nCore" style="left:640px; top:330px; width:640px; padding:36px 30px">Vakyam Voice Engine<small>audio pipeline · retries · canonical API</small></div>
-    <div class="node cap" id="nStt" style="left:470px; top:600px">Multilingual speech recognition<small>Sarvam saaras</small></div>
-    <div class="node cap" id="nLlm" style="left:830px; top:600px">Language understanding<small>Gemini Flash Lite</small></div>
-    <div class="node cap" id="nVal" style="left:1190px; top:600px">Structured validation<small>schemas · never guesses money</small></div>
-    <div class="alt" id="aStt" style="left:505px; top:790px">⇄ replaceable adapter</div>
-    <div class="alt" id="aLlm" style="left:865px; top:790px">⇄ replaceable adapter</div>
-    <div class="node" id="nOut" style="left:1530px; top:310px; width:290px; text-align:left">Credit book<br>Lists<br>Survey forms<small>any app via API</small></div>
+    <div class="node io" id="nVoice" style="left:110px; top:335px; width:290px; height:140px">
+      <div><svg class="mic" viewBox="0 0 24 24" fill="none" stroke="#7d2822" stroke-width="2.4" stroke-linecap="round"><rect x="8" y="2" width="8" height="13" rx="4"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg>Voice</div>
+      <small>any Indian language</small></div>
+    <div class="node core" id="nCore" style="left:640px; top:330px; width:640px; height:150px; display:flex; flex-direction:column; justify-content:center">Vakyam Voice Engine<small>audio pipeline · retries · canonical API</small></div>
+    <div class="node cap" id="nStt" style="left:430px; top:600px">Multilingual<br>speech recognition<small>Sarvam saaras</small></div>
+    <div class="node cap" id="nLlm" style="left:790px; top:600px">Language<br>understanding<small>Gemini Flash Lite</small></div>
+    <div class="node cap" id="nVal" style="left:1150px; top:600px">Structured<br>validation<small>never guesses money</small></div>
+    <div class="alt" id="aStt" style="left:0; top:792px">⇄ replaceable adapter</div>
+    <div class="alt" id="aLlm" style="left:0; top:792px">⇄ replaceable adapter</div>
+    <div class="node" id="nOut" style="left:1530px; top:310px; width:290px; height:190px; text-align:left">Credit book<br>Lists<br>Survey forms<small>any app via API</small></div>
   </div>
 
   <!-- S10 close -->
@@ -305,23 +309,53 @@ function set(el, { x, y, s = 1, o, r = 0 } = {}) {
 const slideIn = (id, t, a, x, y, until) => set(id, { x: x + 40 * (1 - easeOut(prog(t, a, a + .5))), y, o: win(t, a, until, .4, .4) });
 
 // ---------- timeline ----------
-const D = {"v01":6.153,"v02":8.879,"v03":5.62,"v04":4.879,"v05":7.042,"v06":9.91,"v07":6.893,"v08":7.398,"v09":3.957,"v10":8.18,"v11":5.853,"v12":14.603,"v13":6.722,"h01":5.81,"h02":1.65};
-const T = { s1: 0, s2: 7.0, s3: 16.3, s4: 22.6, s5: 50.6, s6: 65.4, s7: 75.0, s8: 83.2, s9: 106.6, s10: 121.6, end: 131.0 };
-// hero: hold the workspace screen while the intro line plays, then real time.
-const HERO0 = T.s4 + 3.9;                    // video time where hero src 2.2 starts moving
-const hv = (src) => HERO0 + (src - 2.2);     // hero src -> video
-const CV = (src) => src <= 8.6 ? T.s5 + (src - 4.0) : src <= 14.2 ? T.s5 + 4.6 + (src - 8.6) / 2 : T.s5 + 7.4 + (src - 14.2);
+const D = {"v01": 6.503, "v02": 6.778, "v03": 5.0, "v04": 4.433, "v05": 6.579, "v06": 9.133, "v07": 6.47, "v08": 6.617, "v09": 4.145, "v10": 6.578, "v11": 4.79, "v12": 14.657, "v13": 6.337, "h01": 5.059, "h02": 2.057, "c1": 0.895, "c2": 1.142, "c3": 2.543, "c4": 0.722, "c5": 0.506};
+// Every cue is derived from the measured voice durations so there is never dead air.
+const T = {}, NARR = {};
+T.s1 = 0; NARR.v01 = 0.4;
+T.s2 = NARR.v01 + D.v01 + 0.25; NARR.v02 = T.s2 + 0.15;
+T.s3 = NARR.v02 + D.v02 + 0.25; NARR.v03 = T.s3 + 0.15;
+T.s4 = NARR.v03 + D.v03 + 0.25; NARR.v04 = T.s4 + 0.25;
+// Hero: hold workspace, real time through the speech, 2x through processing, real time after.
+const HERO0 = Math.max(T.s4 + 0.4, NARR.v04 + D.v04 + 0.25 - 3.19);
+const HSTOP = HERO0 + (12.85 - 2.2), HRES = HSTOP + (18.75 - 12.85) / 2;
+const hv = (src) => src <= 12.85 ? HERO0 + (src - 2.2) : src <= 18.75 ? HSTOP + (src - 12.85) / 2 : HRES + (src - 18.75);
+const H01 = hv(4.79) + 0.6;
+NARR.v05 = Math.max(H01 + D.h01 + 0.3, HRES - 0.7 * D.v05);
+T.s5 = Math.max(NARR.v05 + D.v05 + 0.25, HRES + 2.0);
+// Clarify: speech real time, wait compressed so the question lands on "It asks."
+const H02 = T.s5 + (4.34 - 4.3) + 0.6;
+NARR.v06 = H02 + D.h02 + 0.3;
+const Q = Math.max(T.s5 + 5.4, NARR.v06 + 0.42 * D.v06);
+T.s6 = Math.max(NARR.v06 + D.v06 + 0.35, Q + 5.4);
+NARR.v07 = T.s6 + 0.3; T.s7 = Math.max(NARR.v07 + D.v07 + 0.3, T.s6 + 7.0);
+NARR.v08 = T.s7 + 0.3; T.s8 = NARR.v08 + D.v08 + 0.3;
+NARR.v09 = T.s8 + 0.3; NARR.v10 = NARR.v09 + D.v09 + 0.3;
+const P = NARR.v10 + 1.3;                    // paper photo flies into the phone
+NARR.v11 = NARR.v10 + D.v10 + 0.3; T.s9 = NARR.v11 + D.v11 + 0.4;
+NARR.v12 = T.s9 + 0.3; T.s10 = NARR.v12 + D.v12 + 0.35;
+NARR.c1 = T.s10 + 0.3;
+NARR.c2 = NARR.c1 + D.c1 + 0.3;
+NARR.c3 = NARR.c2 + D.c2 + 0.35;
+NARR.c4 = NARR.c3 + D.c3 + 0.7;     // breath before the name
+NARR.c5 = NARR.c4 + D.c4 + 0.35;
+T.end = NARR.c5 + D.c5 + 2.2;
 const CLIPS = {
-  hero:     [[T.s4, 2.2, HERO0, 2.2], [HERO0, 2.2, hv(24.7), 24.7]],
-  clarify:  [[T.s5, 4.0, T.s5 + 4.6, 8.6], [T.s5 + 4.6, 8.6, T.s5 + 7.4, 14.2], [T.s5 + 7.4, 14.2, T.s5 + 14.3, 21.1]],
+  hero:     [[T.s4, 2.2, HERO0, 2.2], [HERO0, 2.2, HSTOP, 12.85], [HSTOP, 12.85, HRES, 18.75], [HRES, 18.75, HRES + 6.0, 24.75]],
+  clarify:  [[T.s5, 4.3, T.s5 + 4.3, 8.6], [T.s5 + 4.3, 8.6, Q, 14.2], [Q, 14.2, Q + 5.4, 19.6]],
   shareA:   [[T.s6, 5.4, T.s6 + 3.4, 8.8]],
   shareB:   [[T.s6 + 4.8, 9.5, T.s6 + 9.3, 13.98]],
   list:     [[T.s7, 8.9, T.s7 + 5.6, 14.5]],
   form:     [[T.s7 + 0.9, 36.9, T.s7 + 6.6, 42.5]],
-  fvoice:   [[T.s8, 4.6, T.s8 + 0.6, 5.2], [T.s8 + 0.6, 5.2, T.s8 + 3.6, 17.3], [T.s8 + 3.6, 66.9, T.s8 + 3.9, 69.0], [T.s8 + 3.9, 69.0, T.s8 + 8.5, 73.8]],
-  fphoto:   [[T.s8 + 9.4, 3.95, T.s8 + 11.6, 41.8], [T.s8 + 11.6, 43.0, T.s8 + 16.5, 48.7]],
-  form2:    [[T.s8 + 16.8, 37.4, T.s8 + 23.2, 42.5]],
+  fvoice:   [[T.s8, 4.6, T.s8 + 0.5, 5.2], [T.s8 + 0.5, 5.2, T.s8 + 2.6, 17.3], [T.s8 + 2.6, 66.9, T.s8 + 2.8, 69.0], [T.s8 + 2.8, 69.0, P, Math.min(73.8, 69.0 + (P - T.s8 - 2.8))]],
+  fphoto:   [[P, 3.95, P + 1.6, 41.8], [P + 1.6, 43.0, NARR.v11, Math.min(48.7, 43.0 + (NARR.v11 - P - 1.6))]],
+  form2:    [[NARR.v11 - 0.1, 37.4, T.s9 + 0.4, Math.min(42.5, 37.4 + (T.s9 + 0.5 - NARR.v11))]],
 };
+// video time at which a clip reaches a given source time (for overlays)
+function videoAt(clip, src) {
+  for (const [v0, s0, v1, s1] of CLIPS[clip]) if (s1 !== s0 && src >= Math.min(s0, s1) && src <= Math.max(s0, s1)) return lerp(v0, v1, (src - s0) / (s1 - s0));
+  return CLIPS[clip].at(-1)[2];
+}
 const TAKE = { hero: "hero", clarify: "clarify", shareA: "share", shareB: "share", list: "list", form: "form", fvoice: "formvoice", fphoto: "formphoto", form2: "form" };
 function srcTime(clip, t) {
   const segs = CLIPS[clip];
@@ -341,11 +375,9 @@ function frameFile(take, st) {
 const pending = [];
 function setImg(img, src) { if (img.dataset.src === src) return; img.dataset.src = src; img.src = src; pending.push(img.decode().catch(() => {})); }
 
-const NARR = { v01: 0.4, v02: T.s2 + .2, v03: T.s3 + .2, v04: T.s4 + .3, v05: hv(18.75) + .2, v06: T.s5 + 4.5, v07: T.s6 + .5,
-  v08: T.s7 + .3, v09: T.s8 + .3, v10: T.s8 + 8.4, v11: T.s8 + 17.0, v12: T.s9 + .3, v13: T.s10 + .3 };
 const SPEECH = {
-  h01: { at: hv(4.79) + 0.6, who: "Shopkeeper · Hindi + English", te: "रामू, दो किलो चीनी, अस्सी रुपये उधार। और लक्ष्मी ने पाँच सौ pay कर दिए।", en: "“Ramu: 2 kg sugar, ₹80 on credit. And Lakshmi paid ₹500.”" },
-  h02: { at: CV(4.34) + 0.6, who: "Shopkeeper", te: "रमेश एक किलो चीनी ले गया।", en: "“Ramesh took 1 kg sugar.”  (no price said)" },
+  h01: { at: H01, who: "Shopkeeper · Hindi + English", te: "रामू, दो किलो चीनी, अस्सी रुपये उधार। और लक्ष्मी ने पाँच सौ pay कर दिए।", en: "“Ramu: 2 kg sugar, ₹80 on credit. And Lakshmi paid ₹500.”" },
+  h02: { at: H02, who: "Shopkeeper", te: "रमेश एक किलो चीनी ले गया।", en: "“Ramesh took 1 kg sugar.”  (no price said)" },
 };
 const SUBS = {
   v01: "Every day, small shopkeepers manage dozens of transactions. Who bought what? Who paid? Who still owes money?",
@@ -360,7 +392,7 @@ const SUBS = {
   v10: "Have a paper form? Take a photo. Vakyam turns it into a voice form. ODK and Kobo Toolbox forms import too.",
   v11: "Field workers fill it by speaking, and Vakyam asks follow-up questions when the answers don't add up.",
   v12: "Under the hood: multilingual speech recognition, language understanding, structured validation, and a provider-independent architecture with replaceable adapters.",
-  v13: "Less typing. Less confusion. More time for the work that matters. Vakyam. Just say it.",
+  c1: "Less typing.", c2: "Less typing. Less confusion.", c3: "More time for the work that matters.", c4: "Vakyam.", c5: "Vakyam. Just say it.",
 };
 window.TIMELINE = { T, NARR, SPEECH, D };
 
@@ -407,10 +439,11 @@ window.renderFrame = async function (t) {
   const o3 = win(t, T.s3, T.s4 + .05, .4, .55);
   set("s3", { o: o3 });
   if (o3 > 0 && t < T.s10) {
-    const q = win(t, T.s3 + .1, T.s3 + 2.6, .4, .4);
-    set("s3q", { x: 0, y: 20 * (1 - easeOut(prog(t, T.s3 + .1, T.s3 + .6))), o: q });
-    const L = T.s3 + 2.5;
-    const pl = back(prog(t, L, L + .7));
+    // Question rises and fades out fully before the logo arrives (no overlap).
+    const L = NARR.v03 + 0.36 * D.v03;          // "Meet Vakyam"
+    const qOut = easeInOut(prog(t, L - .45, L));
+    set("s3q", { x: 0, y: 20 * (1 - easeOut(prog(t, T.s3 + .1, T.s3 + .6))) - 50 * qOut, o: easeOut(prog(t, T.s3 + .1, T.s3 + .5)) * (1 - qOut) });
+    const pl = back(prog(t, L + .05, L + .7));
     set("logoWrap", { x: 645, y: 330, s: clamp(pl, 0, 1.2), o: clamp(pl) });
     logoBars(t);
     const wm = easeOut(prog(t, L + .35, L + 1.0)); set("wordmark", { x: 830, y: 340 + 30 * (1 - wm), o: wm });
@@ -429,18 +462,19 @@ window.renderFrame = async function (t) {
       set("side4", { x: -30 * (1 - enter), y: 0, o: enter * win(t, T.s4, T.s5, .5, .4) });
       const st = srcTime("hero", t);
       $("step1").classList.toggle("on", st >= 3.1); $("step2").classList.toggle("on", st >= 4.8); $("step3").classList.toggle("on", st >= 18.7);
-      set("liveBadge", { x: 962, y: 70, o: win(t, HERO0, T.s5, .4, .4) });
-      const tv0 = hv(12.85), tv1 = hv(18.75);
+      set("liveBadge", { x: 1440, y: 150, o: win(t, HERO0, T.s5, .4, .4) });
+      const tv0 = HSTOP, tv1 = HRES;
       set("timer", { x: 1505, y: 300, o: win(t, tv0 - .1, tv1 + 1.2, .25, .4) });
-      $("timer").textContent = `⏱ ${clamp(t - tv0, 0, tv1 - tv0).toFixed(1)} s`;
+      $("timer").textContent = `⏱ ${clamp(srcTime("hero", t) - 12.85, 0, 5.9).toFixed(1)} s real`;
+      $("skipChip").textContent = "⏩ 2×"; set("skipChip", { x: 1505, y: 230, o: win(t, HSTOP, HRES, .2, .3) });
       const c0 = tv1 + .4;
       slideIn("co1", t, c0, 1440, 380, T.s5); slideIn("co2", t, c0 + .5, 1440, 500, T.s5); slideIn("co3", t, c0 + 1.3, 1440, 620, T.s5);
     } else if (t < T.s6) {
       phone("phA", "imgA", "clarify", t, { cx: 1180, cy: 560 });
       set("side5", { x: 0, y: 0, o: win(t, T.s5 + .1, T.s6, .5, .4) });
-      set("skipChip", { x: 1440, y: 330, o: win(t, T.s5 + 4.6, T.s5 + 7.4, .2, .3) });
-      const q = CV(14.2) + .3; slideIn("co4", t, q, 1440, 440, CV(17.6));
-      const a = CV(17.9); slideIn("co5", t, a, 1440, 440, T.s6);
+      $("skipChip").textContent = "⏩ sped up"; set("skipChip", { x: 1440, y: 330, o: win(t, T.s5 + 4.3, Q, .2, .3) });
+      slideIn("co4", t, Q + .3, 1440, 440, videoAt("clarify", 17.6));
+      slideIn("co5", t, videoAt("clarify", 17.9), 1440, 440, T.s6);
     } else if (t < T.s7) {
       const split = easeInOut(prog(t, T.s6 + 3.6, T.s6 + 4.6));
       phone("phA", "imgA", "shareA", t, { cx: lerp(960, 640, split), cy: 655, s: .84 });
@@ -464,26 +498,23 @@ window.renderFrame = async function (t) {
     } else {
       // S8 instant survey forms
       set("side8", { x: 0, y: 0, o: win(t, T.s8 + .1, T.s9, .5, .4) });
-      $("f1").classList.toggle("on", t >= NARR.v09 + 1.2); $("f2").classList.toggle("on", t >= NARR.v10 + .6);
-      $("f3").classList.toggle("on", t >= NARR.v10 + 5.6); $("f4").classList.toggle("on", t >= NARR.v11 + .3);
-      let clip = "fvoice";
-      if (t >= T.s8 + 8.9 && t < T.s8 + 16.7) clip = "fphoto"; else if (t >= T.s8 + 16.7) clip = "form2";
+      $("f1").classList.toggle("on", t >= NARR.v09 + 1.0); $("f2").classList.toggle("on", t >= NARR.v10 + .5);
+      $("f3").classList.toggle("on", t >= NARR.v10 + .7 * D.v10); $("f4").classList.toggle("on", t >= NARR.v11 + .3);
+      const C2 = NARR.v11 - 0.1;
+      const clip = t < P ? "fvoice" : t < C2 ? "fphoto" : "form2";
       const enter = easeOut(prog(t, T.s8 - .1, T.s8 + .6));
-      // cross-dissolve between takes using a quick dip
-      const dip = Math.min(win(t, T.s8 - 1, T.s8 + 8.9, .01, .25), 1) * (t < T.s8 + 8.9 ? 1 : 0)
-        + (t >= T.s8 + 8.9 && t < T.s8 + 16.7 ? win(t, T.s8 + 8.9, T.s8 + 16.7, .25, .25) : 0)
-        + (t >= T.s8 + 16.7 ? win(t, T.s8 + 16.7, T.s9 + 5, .25, .01) : 0);
-      phone("phA", "imgA", clip, t, { cx: 1180, cy: 560 + 100 * (1 - enter), o: enter * (.15 + .85 * dip) });
+      const bump = Math.max(...[P, C2].map((tr) => 1 - clamp(Math.abs(t - tr) / 0.25)));
+      phone("phA", "imgA", clip, t, { cx: 1180, cy: 560 + 100 * (1 - enter), o: enter * (1 - .85 * bump) });
       $("capA").innerHTML = "";
-      set("skipChip", { x: 1440, y: 330, o: Math.max(win(t, T.s8 + .6, T.s8 + 3.9, .2, .3), win(t, T.s8 + 9.4, T.s8 + 11.6, .2, .3)) });
-      slideIn("co6", t, T.s8 + 4.6, 1440, 430, T.s8 + 8.8);
-      // paper photo flies into the phone
-      const pIn = easeOut(prog(t, T.s8 + 8.5, T.s8 + 9.0)), pFly = easeInOut(prog(t, T.s8 + 9.4, T.s8 + 10.4));
-      set("paper", { x: lerp(1460, 920, pFly), y: lerp(300, 330, pFly), s: lerp(.9 + .1 * pIn, .25, pFly), r: lerp(4, 0, pFly), o: pIn * (1 - prog(t, T.s8 + 10.1, T.s8 + 10.5)) });
-      slideIn("co7", t, T.s8 + 12.0, 1440, 430, T.s8 + 16.6);
-      slideIn("fmt1", t, NARR.v10 + 5.6, 1450, 640, T.s8 + 16.6);
-      slideIn("fmt2", t, NARR.v10 + 6.0, 1450, 740, T.s8 + 16.6);
-      slideIn("co8", t, T.s8 + 17.6, 1440, 430, T.s9);
+      $("skipChip").textContent = "⏩ sped up";
+      set("skipChip", { x: 1440, y: 330, o: Math.max(win(t, T.s8 + .5, T.s8 + 2.8, .2, .3), win(t, P, P + 1.6, .2, .3)) });
+      slideIn("co6", t, T.s8 + 3.0, 1440, 430, P - .1);
+      const pIn = easeOut(prog(t, NARR.v10 + .1, NARR.v10 + .6)), pFly = easeInOut(prog(t, P - .1, P + .9));
+      set("paper", { x: lerp(1460, 920, pFly), y: lerp(300, 330, pFly), s: lerp(.9 + .1 * pIn, .25, pFly), r: lerp(4, 0, pFly), o: pIn * (1 - prog(t, P + .6, P + 1.0)) });
+      slideIn("co7", t, P + 1.8, 1440, 430, C2);
+      slideIn("fmt1", t, NARR.v10 + .7 * D.v10, 1450, 640, C2);
+      slideIn("fmt2", t, NARR.v10 + .7 * D.v10 + .4, 1450, 740, C2);
+      slideIn("co8", t, NARR.v11 + .6, 1440, 430, T.s9);
     }
   }
 
@@ -492,26 +523,35 @@ window.renderFrame = async function (t) {
   set("s9", { o: o9 });
   if (o9 > 0) {
     const S = NARR.v12;
-    const nodes = [["nVoice", -.2], ["nCore", .4], ["nStt", 2.4], ["nLlm", 4.6], ["nVal", 6.4], ["nOut", 8.0], ["aStt", 10.0], ["aLlm", 10.4]];
+    const k = D.v12 / 14.6;
+    const nodes = [["nVoice", -.2], ["nCore", .4], ["nStt", 2.4 * k], ["nLlm", 4.6 * k], ["nVal", 6.4 * k], ["nOut", 8.0 * k], ["aStt", 10.0 * k], ["aLlm", 10.4 * k]];
     nodes.forEach(([id, d]) => { const p = back(prog(t, S + d, S + d + .5)); set(id, { x: 0, y: 30 * (1 - clamp(p)), s: .9 + .1 * clamp(p, 0, 1.05), o: clamp(prog(t, S + d, S + d + .3)) }); });
+    for (const [chip, card] of [["aStt", "nStt"], ["aLlm", "nLlm"]]) {
+      const c = $(card), a = $(chip);
+      a.style.left = `${c.offsetLeft + (c.offsetWidth - a.offsetWidth) / 2}px`;
+    }
     const flow = (t * 120) % 40;
     const wire = (x1, y1, x2, y2, d) => { const p = easeOut(prog(t, S + d, S + d + .5)); return `<line x1="${x1}" y1="${y1}" x2="${lerp(x1, x2, p)}" y2="${lerp(y1, y2, p)}" stroke="#c98c14" stroke-width="5" stroke-dasharray="14 12" stroke-dashoffset="${-flow}" stroke-linecap="round"/>`; };
-    $("wires").innerHTML = wire(400, 410, 640, 410, .2) + wire(635, 480, 635, 600, 2.2) + wire(995, 480, 995, 600, 4.4) + wire(1355, 480, 1355, 600, 6.2) + wire(1280, 410, 1530, 410, 7.8);
+    $("wires").innerHTML = wire(400, 405, 640, 405, .2) + wire(600, 480, 600, 600, 2.2 * k) + wire(960, 480, 960, 600, 4.4 * k) + wire(1320, 480, 1320, 600, 6.2 * k) + wire(1280, 405, 1530, 405, 7.8 * k);
   }
 
   // S10 ------------------------------------------------------
   const o10 = win(t, T.s10, T.end + 5, .5, .01);
   set("s10", { o: o10 });
   if (t >= T.s10) {
-    const S = NARR.v13;
-    [["cl1", S], ["cl2", S + .9], ["cl3", S + 1.9]].forEach(([id, a]) => set(id, { x: 0, y: 16 * (1 - easeOut(prog(t, a, a + .4))) - 60 * easeInOut(prog(t, S + 4.0, S + 4.6)), o: easeOut(prog(t, a, a + .4)) * (1 - easeInOut(prog(t, S + 4.0, S + 4.5))) }));
-    set("s3", { o: easeOut(prog(t, S + 4.3, S + 4.8)) });
+    // Each line appears exactly as it is spoken and stays until the phrase ends.
+    const out = NARR.c3 + D.c3 + 0.25;            // lines leave after "...work that matters."
+    [["cl1", NARR.c1], ["cl2", NARR.c2], ["cl3", NARR.c3]].forEach(([id, a]) => set(id, {
+      x: 0, y: 16 * (1 - easeOut(prog(t, a - .1, a + .3))) - 60 * easeInOut(prog(t, out, out + .5)),
+      o: easeOut(prog(t, a - .1, a + .3)) * (1 - easeInOut(prog(t, out, out + .45))) }));
+    const L = NARR.c4 - 0.15;                      // logo lands on "Vakyam."
+    set("s3", { o: easeOut(prog(t, L, L + .4)) });
     set("s3q", { o: 0 }); set("tagline", { o: 0 });
-    const p = back(prog(t, S + 4.3, S + 5.0));
+    const p = back(prog(t, L, L + .6));
     set("logoWrap", { x: 645, y: 250, s: clamp(p, 0, 1.2), o: clamp(p) }); logoBars(t);
-    set("wordmark", { x: 830, y: 260, o: easeOut(prog(t, S + 4.5, S + 5.1)) });
-    set("closeLine", { x: 0, y: -80, o: easeOut(prog(t, S + 5.0, S + 5.5)) });
-    set("links", { x: 0, y: -40, o: easeOut(prog(t, S + 5.6, S + 6.2)) });
+    set("wordmark", { x: 830, y: 260, o: easeOut(prog(t, L + .15, L + .6)) });
+    set("closeLine", { x: 0, y: -80 + 14 * (1 - easeOut(prog(t, NARR.c5 - .1, NARR.c5 + .3))), o: easeOut(prog(t, NARR.c5 - .1, NARR.c5 + .3)) });
+    set("links", { x: 0, y: -40, o: easeOut(prog(t, NARR.c5 + .6, NARR.c5 + 1.1)) });
   } else { set("links", { o: 0 }); set("closeLine", { o: 0 }); }
 
   // Speech bubble

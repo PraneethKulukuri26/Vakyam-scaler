@@ -1,4 +1,6 @@
-# Vakyam demo video (≈98 s)
+# Vakyam demo video (1:46)
+
+Watch: https://youtu.be/LBz4I28HkRk
 
 Everything here is reproducible from the real running app (`docker compose up`, port 3000).
 

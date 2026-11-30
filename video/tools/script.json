@@ -2,7 +2,7 @@
  "narrator": {
   "speaker": "priya",
   "lang": "en-IN",
-  "pace": 1.05
+  "pace": 1.15
  },
  "lines": [
   {
@@ -56,6 +56,31 @@
   {
    "id": "v13",
    "text": "Less typing. Less confusion. More time for the work that matters. Vakyam. Just say it."
+  },
+  {
+   "id": "c1",
+   "text": "Less typing.",
+   "pace": 1.0
+  },
+  {
+   "id": "c2",
+   "text": "Less confusion.",
+   "pace": 1.0
+  },
+  {
+   "id": "c3",
+   "text": "More time, for the work that matters.",
+   "pace": 0.95
+  },
+  {
+   "id": "c4",
+   "text": "Vakyam.",
+   "pace": 0.95
+  },
+  {
+   "id": "c5",
+   "text": "Just say it.",
+   "pace": 0.95
   }
  ],
  "shopkeeper": {
@@ -100,14 +125,16 @@
    "speaker": "rahul",
    "lang": "hi-IN",
    "text": "रामू, दो किलो चीनी, अस्सी रुपये उधार। और लक्ष्मी ने पाँच सौ पे कर दिए।",
-   "caption": "Ramu: 2 kg sugar, ₹80 on credit. And Lakshmi paid ₹500."
+   "caption": "Ramu: 2 kg sugar, ₹80 on credit. And Lakshmi paid ₹500.",
+   "pace": 1.1
   },
   {
    "id": "h02",
    "speaker": "rahul",
    "lang": "hi-IN",
    "text": "रमेश एक किलो चीनी ले गया।",
-   "caption": "Ramesh took 1 kg sugar."
+   "caption": "Ramesh took 1 kg sugar.",
+   "pace": 1.1
   }
  ]
 }

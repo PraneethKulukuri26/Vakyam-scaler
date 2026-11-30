@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Vakyam — Pitch Deck</title>
+<link href="../video/scenes/fonts.css" rel="stylesheet" />
+<style>
+  @page { size: 1280px 720px; margin: 0; }
+  :root { --brand:#7d2822; --brand-d:#521a17; --brand-50:#faf0ef; --haldi:#c98c14; --ink:#2a2119; --muted:#6b5c4b; --line:#e7ddca; --paper:#faf6ee; --leaf:#1f7a4d; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #fff; }
+  body { font-family: Inter, "Noto Sans Devanagari", sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .slide { width: 1280px; height: 720px; padding: 56px 72px 48px; position: relative; overflow: hidden; page-break-after: always; break-after: page; background: var(--paper); }
+  .slide:last-child { page-break-after: auto; }
+  .slide::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 8px; background: var(--brand); }
+  .kicker { font: 700 15px/1 Inter; letter-spacing: .18em; text-transform: uppercase; color: var(--haldi); }
+  h1 { font: 800 64px/1.05 Mukta, Inter; color: var(--brand-d); margin-top: 10px; }
+  h2 { font: 800 40px/1.12 Mukta, Inter; color: var(--ink); margin-top: 8px; }
+  h2 em, h1 em { font-style: normal; color: var(--brand); }
+  h3 { font: 700 20px/1.3 Inter; color: var(--brand-d); margin-bottom: 6px; }
+  p, li { font: 400 17px/1.5 Inter; color: var(--ink); }
+  .lead { font: 500 21px/1.45 Inter; color: var(--muted); margin-top: 14px; max-width: 1080px; }
+  ul { padding-left: 20px; } li { margin: 4px 0; }
+  li b, p b { color: var(--brand-d); }
+  .grid { display: grid; gap: 18px; margin-top: 24px; }
+  .g2 { grid-template-columns: 1fr 1fr; } .g3 { grid-template-columns: 1fr 1fr 1fr; } .g4 { grid-template-columns: repeat(4, 1fr); }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; }
+  .card.hl { border-color: var(--brand); background: var(--brand-50); }
+  .num { font: 800 34px/1 Mukta, Inter; color: var(--brand); }
+  .num small { font: 600 15px Inter; color: var(--muted); }
+  table { width: 100%; border-collapse: collapse; margin-top: 18px; background: #fff; border-radius: 12px; overflow: hidden; }
+  th, td { text-align: left; vertical-align: top; padding: 9px 12px; font: 400 14.5px/1.4 Inter; border-bottom: 1px solid var(--line); }
+  th { font-weight: 700; background: var(--brand-d); color: #fff; font-size: 14px; }
+  td b { color: var(--brand-d); }
+  .foot { position: absolute; left: 72px; right: 72px; bottom: 18px; display: flex; justify-content: space-between; font: 500 12px Inter; color: #a6957c; }
+  .src { font: 400 12.5px/1.45 Inter; color: var(--muted); margin-top: 14px; }
+  .quote { font: 600 22px/1.45 "Noto Sans Devanagari", Inter; color: var(--brand-d); background: #fff; border-left: 5px solid var(--brand); padding: 14px 18px; border-radius: 0 12px 12px 0; margin-top: 16px; }
+  .tag { display: inline-block; font: 700 12px Inter; letter-spacing: .06em; text-transform: uppercase; color: var(--leaf); background: #e6f3ec; padding: 4px 8px; border-radius: 6px; margin-bottom: 8px; }
+  .cover { background: var(--brand-d); color: #fff; padding: 90px 96px; }
+  .cover::before { background: var(--haldi); }
+  .cover h1 { color: #fff; font-size: 96px; }
+  .cover .lead { color: #f3dcd9; font-size: 26px; max-width: 980px; }
+  .cover .kicker { color: #f3da97; }
+  .links p { color: #f3dcd9; font: 500 18px/1.7 Inter; }
+  .links b { color: #fff; }
+  .step { display: flex; gap: 14px; align-items: flex-start; }
+  .step .n { flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--brand); color: #fff; font: 800 17px/34px Inter; text-align: center; }
+</style>
+</head>
+<body>
+
+<!-- 1. Cover -->
+<section class="slide cover">
+  <div class="kicker">Pitch deck · Prototype round</div>
+  <h1>Vakyam</h1>
+  <p class="lead"><b style="color:#fff">Just say it. Vakyam writes it down.</b><br>A voice-first record keeper for India: shopkeepers and field workers speak naturally in Hindi, Telugu, English or a mix, and Vakyam turns that speech into a credit book (udhaar khata), shopping lists and survey forms.</p>
+  <div class="links" style="margin-top:46px">
+    <p><b>Code:</b> github.com/PraneethKulukuri26/Vakyam-scaler (starts with one command: docker compose up)</p>
+    <p><b>Live demo:</b> vakyam-esp.duckdns.org</p>
+    <p><b>Demo video:</b> youtu.be/LBz4I28HkRk (1 min 46 s)</p>
+  </div>
+</section>
+
+<!-- 2. Problem -->
+<section class="slide">
+  <div class="kicker">1 · The problem</div>
+  <h2>India's small businesses and field workers still keep records <em>on paper or in their heads</em></h2>
+  <div class="grid g2">
+    <div class="card">
+      <h3>Who has the problem</h3>
+      <ul>
+        <li><b>Kirana and small shop owners</b> give goods on credit (udhaar) every day and track it in a notebook. Entries get lost, totals are disputed, and money is never collected.</li>
+        <li><b>Field workers</b> (Anganwadi, ASHA, NGO and research surveyors) fill long paper forms, then re-type them into apps later.</li>
+        <li><b>Households</b> manage groceries, stock and to-do lists across family members.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Why today's apps don't fix it</h3>
+      <ul>
+        <li><b>They expect typing and forms.</b> At a busy counter, hands are full; typing one entry takes longer than serving the customer.</li>
+        <li><b>They are English-first.</b> Most users think and speak in Hindi, Telugu or a mix; menus and keyboards in English slow them down.</li>
+        <li><b>They guess or fail silently.</b> When an entry is incomplete, apps either reject it or store something wrong; for money, a wrong record is worse than none.</li>
+        <li><b>Customers can't see their own account</b> without installing another app, so disputes continue.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="src">Result: lost income from forgotten credit, hours of evening reconciliation, and survey data that arrives late and incomplete.</p>
+  <div class="foot"><span>Vakyam · Pitch deck</span><span>2</span></div>
+</section>
+
+<!-- 3. Solution -->
+<section class="slide">
+  <div class="kicker">1 · The solution</div>
+  <h2>Speak naturally. <em>Vakyam turns it into a structured record.</em></h2>
+  <div class="quote">“रामू, दो किलो चीनी, अस्सी रुपये उधार। और लक्ष्मी ने पाँच सौ pay कर दिए।”<br><span style="font:500 17px Inter;color:#6b5c4b">→ Ramu +₹80 credit (sugar 2 kg) · Lakshmi −₹500 paid · both balances updated in about 6 seconds</span></div>
+  <div class="grid g4">
+    <div class="card"><div class="step"><div class="n">1</div><div><h3>Tap and speak</h3><p>Any Indian language, mixed with English, in one breath. No forms, no typing.</p></div></div></div>
+    <div class="card"><div class="step"><div class="n">2</div><div><h3>Understand</h3><p>Speech-to-text, then an AI model extracts customers, items, amounts and credit vs payment.</p></div></div></div>
+    <div class="card"><div class="step"><div class="n">3</div><div><h3>Validate</h3><p>Every result is checked against a schema. Missing amount? It <b>asks one short question</b> instead of guessing.</p></div></div></div>
+    <div class="card"><div class="step"><div class="n">4</div><div><h3>Record and share</h3><p>Entries saved with the exact words as proof, one-tap undo, and a WhatsApp link for the customer.</p></div></div></div>
+  </div>
+  <p class="lead" style="font-size:18px">Design principle: <b>a financial record should never depend on an AI-generated assumption.</b> Vakyam asks, shows proof, and lets the user undo anything.</p>
+  <div class="foot"><span>Vakyam · Pitch deck</span><span>3</span></div>
+</section>
+
+<!-- 4. Product -->
+<section class="slide">
+  <div class="kicker">1 · The product (working today)</div>
+  <h2>One voice engine, <em>four everyday products</em></h2>
+  <div class="grid g2">
+    <div class="card hl"><span class="tag">Credit book · udhaar khata</span>
+      <p>Say who took what or who paid. Vakyam finds the customer (or creates one), records credit or payment with items, updates balances, keeps the spoken words as proof, and offers one-tap Undo. Typed entry works too.</p></div>
+    <div class="card"><span class="tag">WhatsApp statements</span>
+      <p>One tap shares a link; the customer opens their live account statement in any browser. <b>No app install for customers</b>, and no WhatsApp Business API cost: it is a plain share link.</p></div>
+    <div class="card"><span class="tag">Lists</span>
+      <p>“2 kg rice, 1 litre oil, 6 eggs” becomes a shopping, stock or to-do list. Update or tick items by voice; share with family.</p></div>
+    <div class="card hl"><span class="tag">Instant survey forms</span>
+      <p><b>Describe a form out loud</b>, <b>photograph a paper form</b>, or <b>import an ODK / KoboToolbox / SurveyCTO XLSForm</b>. Vakyam builds a draft (sections, repeating groups, field types) for a quick check. Field workers then fill it by speaking, and answers that don't add up trigger follow-up questions.</p></div>
+  </div>
+  <p class="src">All four run in the submitted prototype (React web app + FastAPI voice engine, Docker Compose). Interface languages: English, Hindi, Telugu; speech understood in Indian languages including Hindi, Telugu, Tamil, Kannada, Malayalam, Marathi, Bengali and English, including code-mixed speech.</p>
+  <div class="foot"><span>Vakyam · Pitch deck</span><span>4</span></div>
+</section>
+
+<!-- 5. Proof -->
+<section class="slide">
+  <div class="kicker">1 · Proof it works</div>
+  <h2>Measured on the running prototype, <em>not slides</em></h2>
+  <div class="grid g4">
+    <div class="card"><div class="num">~6 s</div><p>speech → updated credit book for a typical Hindi entry (recorded in the demo video, timer on screen)</p></div>
+    <div class="card"><div class="num">~4 s <small>median</small></div><p>speech-to-text time across 25 real recordings; range 0.7–44 s depending on provider load</p></div>
+    <div class="card"><div class="num">2–3 s</div><p>AI understanding per entry (≈2,800 input + ≈200 output tokens)</p></div>
+    <div class="card"><div class="num">133</div><p>automated backend tests passing; lint clean; one-command Docker start</p></div>
+  </div>
+  <div class="grid g2">
+    <div class="card"><h3>What we verified end to end</h3><ul>
+      <li>Hindi + English and Telugu + English speech recorded through the real microphone flow, transcribed and written to the credit book correctly.</li>
+      <li>Missing price → app asked “How much did Ramesh take?” → answer saved as a new customer entry.</li>
+      <li>Photo of a printed Anganwadi register → 10-question voice form with APL/BPL/AAY choices preserved.</li>
+      <li>Household survey: “You said 4 members but described 2” follow-up generated automatically.</li></ul></div>
+    <div class="card"><h3>What we learned and fixed during the build</h3><ul>
+      <li>The speech provider occasionally drops connections: the app now retries once and shows a clear message instead of a generic error.</li>
+      <li>The AI provider occasionally times out at 15 s: bounded retries keep the entry from failing.</li>
+      <li>Without API keys the app still starts and explains “key not set”, so it never crashes for a new user or judge.</li></ul></div>
+  </div>
+  <div class="foot"><span>Vakyam · Pitch deck</span><span>5</span></div>
+</section>
+
+<!-- 6. Users and market -->
+<section class="slide">
+  <div class="kicker">2 · Who it is for</div>
+  <h2>Users who speak more than they type, <em>at national scale</em></h2>
+  <div class="grid g3">
+    <div class="card hl"><h3>Primary: shopkeepers</h3><div class="num">~13 million</div><p>kirana stores in India (published estimates range 12–15 million+). Only about 1.4 million are digitised today: the early-adopter segment we start with.</p></div>
+    <div class="card"><h3>Secondary: frontline survey workers</h3><div class="num">~2.1–2.4 million</div><p>about 10.4 lakh ASHA workers and 10.6–13.5 lakh Anganwadi workers, plus NGO and research enumerators who fill household and nutrition surveys.</p></div>
+    <div class="card"><h3>Next: micro and small businesses</h3><div class="num">~63 million</div><p>MSMEs (Ministry of MSME, NSS 73rd round): tailors, mechanics, vendors and service businesses with the same “record it while working” problem.</p></div>
+  </div>
+  <table>
+    <tr><th style="width:18%">Market layer</th><th>Definition</th><th style="width:30%">Size (assumptions stated)</th></tr>
+    <tr><td><b>TAM</b></td><td>All kirana stores paying for record keeping at ₹199/month</td><td>13M × ₹2,388/yr ≈ <b>₹3,100 crore / year</b></td></tr>
+    <tr><td><b>SAM</b></td><td>Digitised kirana stores (smartphone + digital payments) in our supported languages</td><td>1.4M × ₹2,388/yr ≈ <b>₹334 crore / year</b></td></tr>
+    <tr><td><b>SOM (3 years)</b></td><td>50,000 paying shops (≈3.5% of SAM) + 20 survey organisations</td><td>≈ <b>₹12 crore ARR</b> from shops, plus per-form survey revenue</td></tr>
+  </table>
+  <p class="src">Sources: kirana counts from Business Standard / Redseer / CB Insights; 1.4M digitised from AICPDF via Storyboard18; ASHA and Anganwadi counts from Government of India factsheet (Sept 2026) and Rajya Sabha reply (Feb 2024).</p>
+  <div class="foot"><span>Vakyam · Pitch deck</span><span>6</span></div>
+</section>
+
+<!-- 7. Business model -->
+<section class="slide">
+  <div class="kicker">2 · Business model and unit economics</div>
+  <h2>Cheap enough per entry to <em>price for a kirana budget</em></h2>
+  <div class="grid g2">
+    <div class="card"><h3>Pricing (planned)</h3><ul>
+      <li><b>Shop Free:</b> 150 voice entries per month, unlimited typed entries and statement links.</li>
+      <li><b>Shop Pro, ₹199/month:</b> unlimited voice entries (fair use), PDF/image statements, multiple staff phones.</li>
+      <li><b>Survey organisations:</b> ₹3–5 per submitted voice-filled form, or an annual programme licence.</li>
+      <li><b>Voice Engine API:</b> usage-based pricing for khata, POS and field-data apps that want voice input.</li></ul></div>
+    <div class="card"><h3>Cost per spoken credit-book entry (measured tokens, list prices)</h3>
+      <table style="margin-top:6px">
+        <tr><th>Component</th><th>Basis</th><th>Cost</th></tr>
+        <tr><td>Speech-to-text</td><td>Sarvam ₹30/hour; 8–15 s clip</td><td>₹0.07–0.13</td></tr>
+        <tr><td>AI understanding</td><td>Gemini 3.1 Flash-Lite $0.25 / $1.50 per 1M tokens; ≈2,800 in + 200 out</td><td>≈ ₹0.09</td></tr>
+        <tr><td><b>Total today</b></td><td></td><td><b>≈ ₹0.16–0.22</b></td></tr>
+        <tr><td>With prompt caching</td><td>cached input at $0.025 per 1M</td><td>≈ ₹0.10–0.16</td></tr>
+      </table>
+      <p style="margin-top:10px">Rupee figures use ≈ ₹88 per US$. A busy shop (30 voice entries × 26 days = 780 / month) costs about <b>₹80–170</b> in AI usage, inside the ₹199 Pro price; typed entries, lists and statement links cost almost nothing.</p></div>
+  </div>
+  <div class="foot"><span>Vakyam · Pitch deck</span><span>7</span></div>
+</section>
+
+<!-- 8. Dependencies -->
+<section class="slide">
+  <div class="kicker">3 · What it depends on</div>
+  <h2>Every external service sits behind <em>a replaceable adapter</em></h2>
+  <table>
+    <tr><th style="width:15%">Dependency</th><th style="width:17%">Used for</th><th style="width:17%">Cost today</th><th style="width:21%">Risk</th><th>What happens / our mitigation</th></tr>
+    <tr><td><b>Sarvam AI</b> (saaras speech-to-text)</td><td>Indian-language and code-mixed speech-to-text</td><td>₹30 per hour of audio, billed per second</td><td>Price rise, quota limits, outages (we saw dropped connections during testing)</td><td>STT adapter interface: switch to another provider (Groq Whisper already benchmarked in our repo's stt-benchmark) by configuration. Typed input always works. Client retries once on dropped connections.</td></tr>
+    <tr><td><b>Google Gemini</b> (3.1 Flash-Lite)</td><td>Turning text into structured actions (credit, payment, list items, form answers)</td><td>$0.25 input / $1.50 output per 1M tokens (≈ ₹0.09 per entry)</td><td>Price changes, rate limits, model deprecation, timeouts</td><td>LLM adapter interface with schema validation that does not change when the model does: swap to another hosted or open model. Bounded retries; prompt caching and batching cut cost.</td></tr>
+    <tr><td><b>WhatsApp</b></td><td>Sending statements to customers</td><td>Free: plain share link</td><td>None on the API side (no Business API)</td><td>Links also work over SMS, copy-paste or QR; statements export as PDF/image.</td></tr>
+    <tr><td><b>Hosting</b> (Docker on a VM)</td><td>Web app + voice engine</td><td>One small VM, roughly ₹1–3k/month at pilot scale</td><td>Provider lock-in, scale</td><td>Everything is containerised (docker compose); runs on any cloud or on-prem server.</td></tr>
+    <tr><td><b>Database</b> (SQLite on a volume)</td><td>Accounts, entries, forms</td><td>Free</td><td>Concurrency at scale</td><td>Repository interfaces allow moving to PostgreSQL without touching product code.</td></tr>
+  </table>
+  <div class="foot"><span>Vakyam · Pitch deck</span><span>8</span></div>
+</section>
+
+<!-- 9. If they fail -->
+<section class="slide">
+  <div class="kicker">3 · If a provider gets costly or stops working</div>
+  <h2>Vakyam degrades gracefully; <em>it never loses or invents data</em></h2>
+  <div class="grid g3">
+    <div class="card"><h3>If speech-to-text stops</h3><ul>
+      <li>Voice button shows a clear reason (“speech key not set” or “voice service is busy, please speak again or type”).</li>
+      <li>Typed entry, lists, statements and forms keep working.</li>
+      <li>Swap provider via the STT adapter; no app change.</li></ul></div>
+    <div class="card"><h3>If the AI model stops or gets expensive</h3><ul>
+      <li>Credit book falls back to the manual add-entry form; nothing is guessed.</li>
+      <li>Move to a cheaper or self-hosted model behind the same schema; caching and batch pricing halve cost.</li>
+      <li>Usage caps per plan keep cost per shop predictable.</li></ul></div>
+    <div class="card"><h3>Engineering safeguards already built</h3><ul>
+      <li>Canonical, provider-neutral API contract (documented ADRs).</li>
+      <li>Per-provider timeouts, bounded retries, rate limiting.</li>
+      <li>Schema validation before any write; every entry keeps its source words; one-tap undo.</li>
+      <li>App starts and is usable with no keys at all.</li></ul></div>
+  </div>
+  <p class="lead" style="font-size:18px">Cost-control levers in order: prompt caching → batch/flex pricing → shorter prompts per use case → cheaper STT for clean audio → self-hosted open models at volume.</p>
+  <div class="foot"><span>Vakyam · Pitch deck</span><span>9</span></div>
+</section>
+
+<!-- 10. Launch plan -->
+<section class="slide">
+  <div class="kicker">4 · Launch plan: first users</div>
+  <h2>Start door-to-door, <em>grow through the customer's phone</em></h2>
+  <div class="grid g3">
+    <div class="card hl"><span class="tag">Months 0–2 · 50 shops</span><ul>
+      <li>Pilot in two neighbourhoods: one Telugu-speaking and one Hindi-speaking town.</li>
+      <li>Founders onboard each shop in person in under 10 minutes; WhatsApp support group.</li>
+      <li>Success bar: 15+ voice entries per shop per day and 60% still active after 30 days.</li></ul></div>
+    <div class="card"><span class="tag">Months 2–6 · 1,000 shops</span><ul>
+      <li><b>Built-in loop:</b> every WhatsApp statement shows Vakyam to the shop's customers, many of whom run shops themselves.</li>
+      <li>Referral: one free Pro month per referred shop.</li>
+      <li>Distributor and wholesale-market partners who visit hundreds of kiranas weekly.</li>
+      <li>Short demo videos in Hindi and Telugu on YouTube Shorts and Instagram Reels.</li></ul></div>
+    <div class="card"><span class="tag">Months 3–9 · survey pilots</span><ul>
+      <li>3 pilots with NGOs or research groups that already use paper or ODK/Kobo forms.</li>
+      <li>Easy switch: photo-to-form and XLSForm import mean no redesign of existing surveys.</li>
+      <li>Pay per submitted form; case studies on time saved and completeness.</li></ul></div>
+  </div>
+  <div class="foot"><span>Vakyam · Pitch deck</span><span>10</span></div>
+</section>
+
+<!-- 11. Growth -->
+<section class="slide">
+  <div class="kicker">4 · How we grow</div>
+  <h2>From one shop's notebook to <em>a voice layer for Bharat's records</em></h2>
+  <div class="grid g2">
+    <div class="card"><h3>Growth engines</h3><ul>
+      <li><b>Customer-side virality:</b> statements reach customers without an app; a “Get Vakyam for your shop” link on every statement (planned).</li>
+      <li><b>Language-by-language expansion:</b> Hindi and Telugu first, then Tamil, Kannada, Marathi and Bengali, reusing the same engine.</li>
+      <li><b>Channel partners:</b> FMCG distributors, UPI/POS providers and khata apps embed the Voice Engine API.</li>
+      <li><b>Programme sales:</b> state health and nutrition programmes and NGOs adopt instant survey forms for field data.</li></ul></div>
+    <div class="card"><h3>Metrics we will report</h3><ul>
+      <li>Weekly active shops and voice entries per shop per day.</li>
+      <li>Share of entries made by voice vs typing.</li>
+      <li>Clarification rate (how often Vakyam had to ask) and undo rate (accuracy proxy).</li>
+      <li>Statement links opened by customers; referrals per shop.</li>
+      <li>30-day retention; AI cost per entry vs revenue per shop.</li></ul></div>
+  </div>
+  <div class="card" style="margin-top:18px"><h3>Milestones</h3>
+    <p><b>Finale build:</b> offline-first recording, daily summary and reminders, UPI payment matching, more languages. <b>6 months:</b> 1,000 active shops, 3 survey pilots. <b>12 months:</b> 10,000 shops, first API partner, break-even AI cost per shop on Pro.</p></div>
+  <div class="foot"><span>Vakyam · Pitch deck</span><span>11</span></div>
+</section>
+
+<!-- 12. Summary -->
+<section class="slide">
+  <div class="kicker">Summary</div>
+  <h2>Vakyam: <em>just say it, and it's written down</em></h2>
+  <div class="grid g2">
+    <div class="card"><ul>
+      <li><b>Problem:</b> ~13M shopkeepers and ~2M+ field workers keep records on paper because apps demand typing, forms and English.</li>
+      <li><b>Solution:</b> speak naturally in your language; Vakyam writes a validated credit book, list or survey form, asks when unsure, and shares statements on WhatsApp.</li>
+      <li><b>Who:</b> start with 1.4M digitised kiranas (SAM ≈ ₹334 crore/year), then survey organisations and MSMEs.</li></ul></div>
+    <div class="card"><ul>
+      <li><b>Depends on:</b> Sarvam speech-to-text and Gemini, each behind a replaceable adapter; typed input and manual entry keep working if either fails; ≈ ₹0.10–0.22 per spoken entry.</li>
+      <li><b>Launch:</b> 50-shop door-to-door pilot → customer-statement loop and distributors to 1,000 shops → survey pilots with NGOs.</li>
+      <li><b>Status:</b> working prototype, one-command Docker start, real measurements, 133 automated tests.</li></ul></div>
+  </div>
+  <p class="lead" style="margin-top:22px"><b>Code:</b> github.com/PraneethKulukuri26/Vakyam-scaler · <b>Live:</b> vakyam-esp.duckdns.org · <b>Video:</b> youtu.be/LBz4I28HkRk</p>
+  <div class="foot"><span>Vakyam · Pitch deck</span><span>12</span></div>
+</section>
+
+</body>
+</html>

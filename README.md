@@ -6,7 +6,8 @@
 > → **Ramu +₹80 credit** (sugar 2 kg) · **Lakshmi −₹500 paid** · balances updated.
 
 - **Live demo:** http://vakyam-esp.duckdns.org
-- **Demo video:** _see the YouTube link in the submission_
+- **Demo video (1:46):** https://youtu.be/LBz4I28HkRk
+- **Pitch deck (PDF):** [pitch/Vakyam-Pitch-Deck.pdf](pitch/Vakyam-Pitch-Deck.pdf)
 
 ---
 
@@ -96,6 +97,7 @@ Deeper design notes: [docs/architecture](docs/architecture/overview.md) · [Voic
 ├── deploy/nginx/               # reverse-proxy config for a VM deployment
 ├── docs/                       # architecture, ADRs, deployment, research
 ├── stt-benchmark/              # standalone Sarvam vs Groq STT benchmark (not used at runtime)
+├── pitch/                      # pitch deck source (deck.html) and PDF (node pitch/build.mjs)
 └── video/                      # scripts that produced the demo video from the real app
 ```
 

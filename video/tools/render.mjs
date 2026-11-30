@@ -16,6 +16,13 @@ page.on("console", (m) => { if (m.type() === "error") console.log("page:", m.tex
 page.on("pageerror", (e) => console.log("pageerror:", e.message));
 await page.goto(pathToFileURL(path.resolve("scenes/index.html")).href, { waitUntil: "networkidle" });
 await page.evaluate(() => document.fonts.ready);
+// Fail loudly if any web font is missing (avoids silent serif fallback in the render).
+const missing = await page.evaluate(async () => {
+  const need = ["800 40px Mukta", "700 40px Inter", "500 40px Inter", "700 40px 'Noto Sans Devanagari'", "700 40px 'Noto Sans Telugu'", "400 40px Kalam", "500 30px 'JetBrains Mono'"];
+  await Promise.all(need.map((f) => document.fonts.load(f, "Aaअఆ")));
+  return need.filter((f) => !document.fonts.check(f, "Aa"));
+});
+if (missing.length) { console.error("Missing fonts:", missing); process.exit(2); }
 const duration = await page.evaluate(() => window.DURATION);
 
 if (mode === "stills") {
