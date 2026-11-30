@@ -21,17 +21,22 @@ cd Vakyam-scaler
 docker compose up --build
 ```
 
-Open **http://localhost:3000**. The first build takes a few minutes; later starts are fast.
+Open **http://localhost:3000**. The first build downloads the base images and takes about 3 minutes (internet needed); later starts take seconds.
 
-- **No API keys or `.env` file are needed to start.** The app, sign-up, workspaces, lists, credit book (typed entries) and forms library all work.
-- Features that need an AI provider show a clear message instead of failing, e.g. *“not configured (missing SARVAM_API_KEY)”*.
+- **No API keys or `.env` file are needed to start.** The app, sign-up, onboarding, workspaces, credit book, lists and forms library all open and work.
+- Turning speech or free text into entries needs the AI keys; without them the app shows a clear message instead of failing, e.g. *“AI key not set. Add GEMINI_API_KEY to the root .env file to enable this feature.”*
 - Stop with `Ctrl+C` or `docker compose down`. Add `-v` (`docker compose down -v`) to also wipe the saved data.
 
 ### First steps in the app
 
 1. Click **Get started**, enter any email or mobile number, then choose a password (8+ characters) — this creates a local account.
-2. Pick your language and work type (onboarding), then open your workspace.
-3. Tap **Speak** (or **Type instead**) to add a list, open the **Credit book**, or tap **+** to create a survey form.
+2. Answer the three short onboarding steps (language, work type) and click **Save Preferences & Continue**.
+3. Create your first workspace: tap a quick pick such as **Main Shop**, then **Create Workspace**.
+4. Inside the workspace:
+   - **Credit book:** tap **+** → **Credit book**, then **Speak** or **Type instead** (e.g. *“Ramu 2 kg sugar 80 rupees on credit”*).
+   - **List:** tap **Speak** at the bottom (e.g. *“2 kg rice, 1 litre oil”*).
+   - **Survey form:** tap **+** → **Household survey**, or **Say what the form should ask** / **Photo or PDF of a paper form**.
+   - Without API keys these show *“AI key not set…”* / *“Speech key not set…”*; everything else keeps working.
 
 ### Enable voice + AI (optional)
 
@@ -151,6 +156,7 @@ Both stacks use the same Compose project name, so stop one (`docker compose down
 
 ## Troubleshooting
 
+- **Build fails with `lookup registry-1.docker.io: no such host`:** Docker Desktop's network was not ready (common right after Docker starts). Wait a few seconds and run `docker compose up --build` again.
 - **Port 3000 already in use:** stop the other app, or change `"3000:80"` in `docker-compose.yml` to e.g. `"3001:80"`.
 - **Voice says “not configured”:** add keys as described in *Enable voice + AI*, then `docker compose up -d --force-recreate`.
 - **Microphone blocked:** browsers only allow the mic on `localhost` or HTTPS — open the app via `http://localhost:3000`, not a LAN IP.
