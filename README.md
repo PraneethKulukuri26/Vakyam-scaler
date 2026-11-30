@@ -110,7 +110,7 @@ Deeper design notes: [docs/architecture](docs/architecture/overview.md) · [Voic
 
 ## Configuration
 
-There is **one** environment file for the whole project: `.env` at the repo root. All settings have safe defaults — copy [`.env.example`](.env.example) to `.env` only if you want to add keys or change something. Both `docker-compose.yml` and `compose.dev.yaml` read it; the app starts fine without it.
+There is **one** environment file for the whole project: `.env` at the repo root. [`.env.example`](.env.example) lists **every** variable the project reads, with its default value and placeholder keys. All settings have safe defaults — copy [`.env.example`](.env.example) to `.env` only if you want to add keys or change something. Both `docker-compose.yml` and `compose.dev.yaml` read it; the app starts fine without it.
 
 | Variable | Default | Purpose |
 |---|---|---|
