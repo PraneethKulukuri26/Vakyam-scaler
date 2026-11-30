@@ -43,6 +43,10 @@
   .cover .kicker { color: #f3da97; }
   .links p { color: #f3dcd9; font: 500 18px/1.7 Inter; }
   .links b { color: #fff; }
+  .dense li { font-size: 14.5px; line-height: 1.4; margin: 3px 0; }
+  .dense td { font-size: 13.5px; padding: 7px 10px; line-height: 1.35; }
+  .dense .card { padding: 14px 16px; }
+  .dense h2 { font-size: 36px; }
   .step { display: flex; gap: 14px; align-items: flex-start; }
   .step .n { flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--brand); color: #fff; font: 800 17px/34px Inter; text-align: center; }
 </style>
@@ -188,14 +192,14 @@
 </section>
 
 <!-- 8. Dependencies -->
-<section class="slide">
+<section class="slide dense">
   <div class="kicker">3 · What it depends on</div>
   <h2>Every external service sits behind <em>a replaceable adapter</em></h2>
   <table>
     <tr><th style="width:15%">Dependency</th><th style="width:17%">Used for</th><th style="width:17%">Cost today</th><th style="width:21%">Risk</th><th>What happens / our mitigation</th></tr>
     <tr><td><b>Sarvam AI</b> (saaras speech-to-text)</td><td>Indian-language and code-mixed speech-to-text</td><td>₹30 per hour of audio, billed per second</td><td>Price rise, quota limits, outages (we saw dropped connections during testing)</td><td>STT adapter interface: switch to another provider (Groq Whisper already benchmarked in our repo's stt-benchmark) by configuration. Typed input always works. Client retries once on dropped connections.</td></tr>
     <tr><td><b>Google Gemini</b> (3.1 Flash-Lite)</td><td>Turning text into structured actions (credit, payment, list items, form answers)</td><td>$0.25 input / $1.50 output per 1M tokens (≈ ₹0.09 per entry)</td><td>Price changes, rate limits, model deprecation, timeouts</td><td>LLM adapter interface with schema validation that does not change when the model does: swap to another hosted or open model. Bounded retries; prompt caching and batching cut cost.</td></tr>
-    <tr><td><b>WhatsApp</b></td><td>Sending statements to customers</td><td>Free: plain share link</td><td>None on the API side (no Business API)</td><td>Links also work over SMS, copy-paste or QR; statements export as PDF/image.</td></tr>
+    <tr><td><b>WhatsApp</b></td><td>Today: sending statements. Finale: voice-note bot (WhatsApp Business Platform)</td><td>Today free (plain share link). Bot: replies to user messages are low-cost; reminders and summaries we send are paid per message</td><td>Meta pricing changes, business verification, platform rules</td><td>The web app and share links keep working without WhatsApp; statements also go by SMS, QR or PDF/image; reminder volume is capped per plan.</td></tr>
     <tr><td><b>Hosting</b> (Docker on a VM)</td><td>Web app + voice engine</td><td>One small VM, roughly ₹1–3k/month at pilot scale</td><td>Provider lock-in, scale</td><td>Everything is containerised (docker compose); runs on any cloud or on-prem server.</td></tr>
     <tr><td><b>Database</b> (SQLite on a volume)</td><td>Accounts, entries, forms</td><td>Free</td><td>Concurrency at scale</td><td>Repository interfaces allow moving to PostgreSQL without touching product code.</td></tr>
   </table>
@@ -265,11 +269,46 @@
       <li>30-day retention; AI cost per entry vs revenue per shop.</li></ul></div>
   </div>
   <div class="card" style="margin-top:18px"><h3>Milestones</h3>
-    <p><b>Finale build:</b> offline-first recording, daily summary and reminders, UPI payment matching, more languages. <b>6 months:</b> 1,000 active shops, 3 survey pilots. <b>12 months:</b> 10,000 shops, first API partner, break-even AI cost per shop on Pro.</p></div>
+    <p><b>Finale build:</b> Vakyam on WhatsApp (voice notes, daily summary, reminders with UPI links) and offline recording; then the voice keyboard and Android autofill. <b>6 months:</b> 1,000 active shops, 3 survey pilots. <b>12 months:</b> 10,000 shops, first API partner, break-even AI cost per shop on Pro.</p></div>
   <div class="foot"><span>Vakyam · Pitch deck</span><span>11</span></div>
 </section>
 
-<!-- 12. Summary -->
+<!-- 12. Finale roadmap -->
+<section class="slide dense">
+  <div class="kicker">If selected for the finale · what we will build next</div>
+  <h2>From an app to <em>a voice layer inside WhatsApp and every app</em></h2>
+  <div class="grid g3">
+    <div class="card hl"><span class="tag">Finale build</span>
+      <h3>Vakyam on WhatsApp</h3>
+      <ul>
+        <li>Shopkeepers send a <b>WhatsApp voice note</b> (“रामू दो किलो चीनी अस्सी रुपये उधार”); Vakyam replies with the entry, new balance and Undo / Edit buttons.</li>
+        <li>The <b>whole credit book works inside WhatsApp</b>: missing details are asked in chat, balances and statements are one message away.</li>
+        <li>Daily evening summary; customers can message the same number for their own statement.</li>
+        <li>Payment reminders with a <b>UPI pay link</b>; balance updates when the customer pays.</li>
+        <li>Offline recording that syncs when the network returns.</li>
+      </ul></div>
+    <div class="card"><span class="tag">Next</span>
+      <h3>Fill forms in any app by voice</h3>
+      <ul>
+        <li><b>Vakyam voice keyboard</b> (Android and iOS): speak in any Indian language and it types into whatever field is open, in any app.</li>
+        <li><b>Android autofill service</b>: say everything once (“name Sunitha, age 38, village Kondapur”) and Vakyam fills every matching field.</li>
+        <li><b>Ask your book by voice</b>: “Ramesh ka kitna baaki hai?”, “Is hafte kitna aaya?”.</li>
+        <li>Survey supervisor dashboard: progress per worker, GPS and photo capture, export to Excel / ODK / Kobo.</li>
+      </ul></div>
+    <div class="card"><span class="tag">Vision</span>
+      <h3>A floating Vakyam assistant</h3>
+      <ul>
+        <li>A <b>floating Vakyam button on top of every app</b>: tap it on any form, Vakyam reads the fields on screen, asks only for what is missing, and fills the form after you speak.</li>
+        <li>Built on Android's accessibility and autofill frameworks, with clear privacy rules: acts only when tapped, never reads password or banking fields, shows what it will fill before filling.</li>
+        <li>Assisted government-scheme forms through Common Service Centres and NGOs.</li>
+        <li>Consent-based credit history from udhaar records to help shopkeepers get small loans.</li>
+      </ul></div>
+  </div>
+  <p class="src">Why this order: WhatsApp needs no install and voice notes are already a habit, so it is the fastest path to the first 10,000 shops; the voice keyboard and autofill use platform-approved APIs before we take on the stricter review that a screen-reading assistant needs.</p>
+  <div class="foot"><span>Vakyam · Pitch deck</span><span>12</span></div>
+</section>
+
+<!-- 13. Summary -->
 <section class="slide">
   <div class="kicker">Summary</div>
   <h2>Vakyam: <em>just say it, and it's written down</em></h2>
@@ -281,10 +320,11 @@
     <div class="card"><ul>
       <li><b>Depends on:</b> Sarvam speech-to-text and Gemini, each behind a replaceable adapter; typed input and manual entry keep working if either fails; ≈ ₹0.10–0.22 per spoken entry.</li>
       <li><b>Launch:</b> 50-shop door-to-door pilot → customer-statement loop and distributors to 1,000 shops → survey pilots with NGOs.</li>
-      <li><b>Status:</b> working prototype, one-command Docker start, real measurements, 133 automated tests.</li></ul></div>
+      <li><b>Status:</b> working prototype, one-command Docker start, real measurements, 133 automated tests.</li>
+      <li><b>Next (finale):</b> Vakyam inside WhatsApp, then voice form-filling in any app via a voice keyboard, autofill and a floating assistant.</li></ul></div>
   </div>
   <p class="lead" style="margin-top:22px"><b>Code:</b> github.com/PraneethKulukuri26/Vakyam-scaler · <b>Live:</b> vakyam-esp.duckdns.org · <b>Video:</b> youtu.be/LBz4I28HkRk</p>
-  <div class="foot"><span>Vakyam · Pitch deck</span><span>12</span></div>
+  <div class="foot"><span>Vakyam · Pitch deck</span><span>13</span></div>
 </section>
 
 </body>
