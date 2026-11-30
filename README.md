@@ -27,6 +27,25 @@ Open **http://localhost:3500**. The first build downloads the base images and ta
 - Turning speech or free text into entries needs the AI keys; without them the app shows a clear message instead of failing, e.g. *“AI key not set. Add GEMINI_API_KEY to the root .env file to enable this feature.”*
 - Stop with `Ctrl+C` or `docker compose down`. Add `-v` (`docker compose down -v`) to also wipe the saved data.
 
+### Explore the ready-made demo account
+
+On first start the stack creates a demo account full of sample data, so you can explore every feature without setting anything up. On the sign-in page tap **Use the demo account**, or sign in with:
+
+| Email | Password |
+|---|---|
+| `demo@vakyam.app` | `VakyamDemo2026` |
+
+It contains one workspace per use case:
+
+| Workspace | What's inside |
+|---|---|
+| **Srinivas Kirana Store** | Credit book with 8 customers and ~20 entries over the last 10 days (Hindi, Telugu and English items, credits, payments, an advance), a shareable customer statement, and a *Restock from wholesaler* list |
+| **Home Groceries** | *Weekly groceries*, *Diwali shopping* and *Medicine for Amma* lists, partly ticked off |
+| **Anganwadi Survey – Kondapur** | Three household surveys (two submitted, one draft whose numbers don't add up, so follow-up questions show) and a custom *Child Nutrition & Growth Register* imported from an ODK-style XLSForm, with two filled forms |
+| **Lakshmi Tailors** | Measurement forms for three customers (shirt, pant, blouse, kurta) |
+
+Feel free to add your own entries. The demo is created only once and never overwritten; to start it fresh, run `docker compose down -v` and `docker compose up`. Set `DEMO_SEED_ENABLED=false` in `.env` to skip it.
+
 ### First steps in the app
 
 1. Click **Get started**, enter any email or mobile number, then choose a password (8+ characters) — this creates a local account.

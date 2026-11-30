@@ -7,6 +7,7 @@ import {
   Eye,
   EyeOff,
   Loader2,
+  PlayCircle,
   Sparkles,
   UserCheck,
 } from "lucide-react";
@@ -19,6 +20,10 @@ import { useAuth } from "../hooks/useAuth";
 import { ApiError } from "../services/authApi";
 
 type StepMode = "identify" | "login" | "register";
+
+// Seeded on first start by the `demo-seed` service (services/voice-engine/voice_engine/demo_seed.py).
+const DEMO_EMAIL = "demo@vakyam.app";
+const DEMO_PASSWORD = "VakyamDemo2026";
 
 export function LoginPage() {
   const { user, isRestoring, identifyAccount, loginAccount, registerAccount } = useAuth();
@@ -91,6 +96,23 @@ export function LoginPage() {
       }
       setErrorMsg(
         err instanceof ApiError ? err.message : "Authentication failed. Please try again.",
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  const signInWithDemo = async () => {
+    setErrorMsg("");
+    setIsSubmitting(true);
+    try {
+      const account = await loginAccount(DEMO_EMAIL, DEMO_PASSWORD);
+      navigate(account.onboarding_completed ? "/workspace" : "/onboarding", { replace: true });
+    } catch (err) {
+      setErrorMsg(
+        err instanceof ApiError
+          ? `Demo account not available yet (${err.message}). It is created a few seconds after the server starts.`
+          : "Demo account not available yet. Please try again in a few seconds.",
       );
     } finally {
       setIsSubmitting(false);
@@ -296,6 +318,31 @@ export function LoginPage() {
                   </Button>
                 </form>
               )}
+            </div>
+
+            <div className="mt-4 rounded-2xl border border-haldi-200 bg-haldi-50 p-5">
+              <div className="flex items-start gap-3">
+                <PlayCircle className="mt-0.5 h-5 w-5 shrink-0 text-brand-600" />
+                <div className="min-w-0 flex-1">
+                  <p className="text-sm font-bold text-earth-900">Just exploring? Use the demo account</p>
+                  <p className="mt-1 text-xs leading-relaxed text-earth-600">
+                    Ready-made workspaces for a kirana credit book, family lists, an Anganwadi survey
+                    and a tailor shop. Explore everything and add your own entries.
+                  </p>
+                  <p className="mt-2 font-mono text-xs text-earth-800">
+                    {DEMO_EMAIL} · {DEMO_PASSWORD}
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => void signInWithDemo()}
+                    disabled={isSubmitting}
+                    className="mt-3 inline-flex h-10 items-center gap-2 rounded-xl bg-brand-600 px-4 text-sm font-bold text-white hover:bg-brand-700 disabled:opacity-60"
+                  >
+                    {isSubmitting ? <Loader2 className="h-4 w-4 animate-spin" /> : <PlayCircle className="h-4 w-4" />}
+                    Use the demo account
+                  </button>
+                </div>
+              </div>
             </div>
           </div>
         </div>

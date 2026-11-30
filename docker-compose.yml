@@ -34,6 +34,23 @@ services:
       retries: 5
       start_period: 15s
 
+  # One-shot: creates the ready-to-explore demo account (demo@vakyam.app / VakyamDemo2026)
+  # once the engine is healthy, then exits. Skips itself if the account already exists,
+  # so anything added later is kept. Disable with DEMO_SEED_ENABLED=false in .env.
+  demo-seed:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: production
+    env_file:
+      - path: ./.env
+        required: false
+    command: ["python", "-m", "voice_engine.demo_seed", "--base-url", "http://voice-engine:8000"]
+    depends_on:
+      voice-engine:
+        condition: service_healthy
+    restart: "no"
+
   web:
     build:
       context: ./apps/landing-page
